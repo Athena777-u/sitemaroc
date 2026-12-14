@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#123c35">
+	<meta name="description" content="Découvrez des proverbes employés au Maroc, classés par thème et expliqués en arabe, français, espagnol et anglais.">
+	<title>Proverbes marocains — Sagesse en quatre langues</title>
+	<link rel="stylesheet" href="assistant-site.css">
+	<style>
+		:root{--green:#123c35;--green-light:#1d6251;--red:#c84335;--gold:#e5b968;--cream:#f7f3e9;--ink:#172a27;--muted:#66736d;--shadow:0 18px 48px #163c3020;--scale:1}
+		*{box-sizing:border-box}
+		html{font-size:calc(100% * var(--scale));scroll-behavior:smooth;scroll-padding-top:82px}
+		body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+		a{color:inherit;text-decoration:none}
+		button,input{font:inherit}
+		:focus-visible{outline:3px solid #c84335;outline-offset:3px}
+		.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+		.skip-link{position:absolute;left:12px;top:-60px;z-index:20;padding:10px 15px;background:#fff;color:var(--green);font-weight:800}
+		.skip-link:focus{top:12px}
+		header{position:sticky;top:0;z-index:10;background:#f7f3e9ed;backdrop-filter:blur(14px);border-bottom:1px solid #163c3012}
+		.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+		.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.04em;font-size:1.08rem}
+		.brand-mark{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:var(--gold);font-size:1.18rem}
+		.brand span:last-child{color:var(--red)}
+		nav{display:flex;align-items:center;gap:20px;font-size:.89rem;font-weight:650}
+		nav a:hover,nav a:focus-visible{color:var(--red)}
+		.nav-cta{padding:10px 16px;border:1px solid #123c3540;border-radius:99px}
+		.menu-btn{display:none;border:0;background:transparent;color:var(--green);font-size:1.6rem;cursor:pointer}
+		.access-tools{border-bottom:1px solid #163c3012;background:#e9e2d2}
+		.tools-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+		.tools-label{font-weight:800;font-size:.78rem;color:var(--green)}
+		.tool-buttons{display:flex;flex-wrap:wrap;gap:7px}
+		.tool-buttons button{border:1px solid #123c3560;background:#fff;color:var(--ink);border-radius:4px;padding:7px 10px;font:inherit;font-weight:700;font-size:.78rem;cursor:pointer}
+		.tool-buttons button:hover,.tool-buttons button[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+		.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+		.hero{position:relative;overflow:hidden;background:var(--green);color:#fff;min-height:500px;display:flex;align-items:center}
+		.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b2825f2 0%,#0b2825c9 52%,#0b282550 100%),url('https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=2000&q=85') center 53%/cover}
+		.hero:after{content:"حكمة";position:absolute;right:8%;top:50%;transform:translateY(-50%);color:#e5b96824;font-family:"Noto Naskh Arabic","Segoe UI Historic",serif;font-size:clamp(7rem,20vw,17rem);line-height:1;pointer-events:none}
+		.hero-content{position:relative;z-index:1;max-width:760px;padding:80px 0}
+		.eyebrow{display:flex;gap:11px;align-items:center;color:var(--gold);font-size:.73rem;font-weight:800;text-transform:uppercase;letter-spacing:.16em}
+		.eyebrow:before{content:"";width:28px;height:2px;background:var(--gold)}
+		h1,h2,h3,p{margin-top:0}
+		h1{margin:23px 0;font-size:clamp(3rem,7vw,6.6rem);line-height:.98;letter-spacing:-.065em}
+		.hero p{max-width:610px;margin:0;color:#e4e9e5;font-size:1.12rem}
+		.hero-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+		.hero-links a{padding:11px 15px;border:1px solid #ffffff70;border-radius:4px;font-size:.86rem;font-weight:750}
+		.hero-links a:first-child{border-color:var(--gold);background:var(--gold);color:#20312b}
+		.intro{padding:70px 0 58px}
+		.intro-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:65px;align-items:center}
+		.section-label{color:var(--red);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.72rem}
+		.intro h2,.section-heading h2{font-size:clamp(2rem,4vw,3.55rem);line-height:1.07;letter-spacing:-.05em;margin:12px 0 18px}
+		.intro-copy{font-size:1.02rem;color:var(--muted);max-width:700px;margin:0}
+		.catalog{padding:0 0 88px}
+		.section-heading{max-width:760px;margin-bottom:26px}
+		.section-heading h2{margin-bottom:12px}
+		.section-heading p{margin:0;color:var(--muted)}
+		.filters{display:grid;grid-template-columns:minmax(220px,1fr) minmax(190px,.55fr) auto;gap:12px;align-items:end;padding:18px 0;margin-bottom:20px;border-block:1px solid #123c3520}
+		.filters label{display:grid;gap:6px;color:var(--green);font-weight:750;font-size:.82rem}
+		.filters input,.filters select{width:100%;min-height:44px;padding:9px 11px;border:1px solid #123c3560;border-radius:4px;background:#fff;color:var(--ink)}
+		.filters button{min-height:44px;padding:9px 14px;border:1px solid var(--green);border-radius:4px;background:var(--green);color:#fff;font-weight:750;cursor:pointer}
+		.filters button:hover{background:var(--green-light)}
+		.results{min-height:1.5em;margin:-8px 0 16px;color:var(--muted);font-size:.88rem}
+		.proverb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+		.proverb-card{overflow:hidden;background:#fff;border-radius:5px;box-shadow:var(--shadow);border-top:3px solid var(--green);transition:transform .25s}
+		.proverb-card:nth-child(3n+2){border-top-color:var(--red)}
+		.proverb-card:nth-child(3n){border-top-color:var(--gold)}
+		.proverb-card:hover{transform:translateY(-3px)}
+		.proverb-card[hidden]{display:none}
+		.proverb-head{display:grid;grid-template-columns:70px 1fr;gap:16px;align-items:center;padding:20px 22px 14px}
+		.proverb-symbol{width:64px;height:64px;display:grid;place-items:center;border:1px solid #e5b96880;border-radius:50%;background:#fbf5e8;color:var(--green);font-size:2rem}
+		.category{color:var(--red);font-size:.7rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+		.proverb-head h3{margin:4px 0 0;font-size:1.16rem;line-height:1.2}
+		.proverb-arabic{margin:0 22px;padding:16px;border-block:1px solid #123c3520;text-align:center;color:var(--green);font-family:"Noto Naskh Arabic","Segoe UI Historic",serif;font-size:clamp(1.7rem,3vw,2.25rem);line-height:1.45}
+		.transliteration{margin:10px 22px 0;color:var(--muted);font-size:.8rem;font-style:italic;text-align:center}
+		.explanations{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:16px;background:#e5e0d6;border-top:1px solid #e5e0d6}
+		.explanation{padding:13px 15px;background:#fff}
+		.explanation h4{margin:0 0 4px;color:var(--red);font-size:.7rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+		.explanation p{margin:0;color:#46554f;font-size:.81rem;line-height:1.5}
+		.explanation[lang="ar"]{text-align:right}
+		.explanation[lang="ar"] p{font-family:"Noto Naskh Arabic","Segoe UI Historic",serif;font-size:.95rem;line-height:1.7}
+		.note{margin:0;padding:11px 16px;background:#f5f1e7;color:var(--muted);font-size:.73rem}
+		.no-results{padding:28px 0;color:var(--muted)}
+		.closing{background:#123c35;color:#fff;padding:62px 0}
+		.closing-inner{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+		.closing h2{font-size:clamp(1.8rem,3.5vw,3rem);line-height:1.07;letter-spacing:-.05em;margin:12px 0 0}
+		.closing p{margin:0;color:#c3d0c8}
+		footer{background:#0d2f2a;color:#c6d3cc;padding:26px 0;font-size:.8rem}
+		.footer-inner{display:flex;justify-content:space-between;gap:15px;align-items:center}
+		.footer-brand{font-weight:850;color:#fff}
+		.footer-brand span{color:var(--gold)}
+		.high-contrast{--cream:#000;--ink:#fff;--muted:#fff;--green:#000;--red:#ff5548;--gold:#ffec00;background:#000;color:#fff}
+		.high-contrast header,.high-contrast .access-tools,.high-contrast .proverb-card{background:#000;color:#fff;border-color:#ffec00}
+		.high-contrast nav a,.high-contrast .brand,.high-contrast .intro h2,.high-contrast .section-heading h2,.high-contrast .tools-label{color:#ffec00}
+		.high-contrast .filters input,.high-contrast .filters select,.high-contrast .tool-buttons button,.high-contrast .explanation{background:#000;color:#fff;border-color:#ffec00}
+		.high-contrast .tool-buttons button[aria-pressed="true"]{background:#ffec00;color:#000}
+		.high-contrast .proverb-arabic,.high-contrast .proverb-symbol{color:#ffec00;background:#000;border-color:#ffec00}
+		.high-contrast .explanation h4{color:#ffec00}
+		.high-contrast .closing{background:#000;border-block:2px solid #ffec00}
+		.reduce-motion,.reduce-motion *,.reduce-motion *::before,.reduce-motion *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+		@media(max-width:850px){nav{gap:14px}.intro-grid,.closing-inner{grid-template-columns:1fr;gap:24px}.proverb-grid{grid-template-columns:1fr}}
+		@media(max-width:600px){.wrap{width:min(100% - 32px,1160px)}.nav{height:66px}.menu-btn{display:block}nav{display:none;position:absolute;top:66px;left:0;right:0;padding:16px;background:var(--cream);border-bottom:1px solid #163c3012;flex-direction:column;align-items:stretch;gap:4px}nav.open{display:flex}nav a{padding:10px 12px}.nav-cta{text-align:center}.tools-inner{align-items:flex-start;flex-direction:column}.hero{min-height:440px}.hero:after{right:-15%;font-size:8rem}.hero-content{padding:64px 0}.hero p{font-size:1rem}.intro{padding:48px 0}.catalog{padding-bottom:60px}.filters{grid-template-columns:1fr}.proverb-head{padding:17px 17px 12px}.proverb-arabic{margin-inline:17px}.transliteration{margin-inline:17px}.explanation{padding:11px}.explanation p{font-size:.78rem}.closing{padding:48px 0}.footer-inner{align-items:flex-start;flex-direction:column}}
+		@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+	</style>
+</head>
+<body>
+	<a class="skip-link" href="#contenu">Aller au contenu principal</a>
+	<header>
+		<div class="wrap nav">
+			<a class="brand" href="index.html#accueil" aria-label="Maroc 2030, retour à l’accueil"><span class="brand-mark">✳</span><span>MAROC <span>2030</span></span></a>
+			<button class="menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+			<nav id="main-nav" aria-label="Navigation principale">
+				<a href="#collection">Proverbes</a><a href="#entraide">Entraide</a><a href="art-marocain.html">Arts</a><a href="ecriture-arabe-amazighe.html">Écritures</a><a href="a-propos.html">À propos</a><a href="index.html#accueil" class="nav-cta">Accueil</a>
+			</nav>
+		</div>
+	</header>
+	<aside class="access-tools" aria-label="Options d’accessibilité">
+		<div class="wrap tools-inner">
+			<span class="tools-label">Affichage</span>
+			<div class="tool-buttons">
+				<button type="button" id="text-smaller" aria-label="Réduire la taille du texte">A− Texte</button>
+				<button type="button" id="text-larger" aria-label="Agrandir la taille du texte">A+ Texte</button>
+				<button type="button" id="contrast-toggle" aria-pressed="false">Contraste élevé</button>
+				<button type="button" id="motion-toggle" aria-pressed="false">Réduire les animations</button>
+				<button type="button" id="reset-display">Réinitialiser</button>
+			</div>
+			<span class="visually-hidden" id="display-status" aria-live="polite"></span>
+		</div>
+	</aside>
+	<main id="contenu">
+		<section class="hero" aria-labelledby="page-title">
+			<div class="wrap hero-content">
+				<div class="eyebrow">Mémoire, malice et sagesse populaire</div>
+				<h1 id="page-title">La sagesse<br>en proverbes.</h1>
+				<p>Des expressions transmises au fil des générations, classées par thème et expliquées en arabe, en français, en espagnol et en anglais.</p>
+				<div class="hero-links"><a href="#collection">Explorer les proverbes</a><a href="ecriture-arabe-amazighe.html">Découvrir l’écriture arabe</a></div>
+			</div>
+		</section>
+		<section class="intro" aria-labelledby="intro-title">
+			<div class="wrap intro-grid"><div><div class="section-label">Paroles à partager</div><h2 id="intro-title">Une formule courte, une leçon qui voyage</h2></div><p class="intro-copy">Ces proverbes sont couramment employés au Maroc, souvent en darija ou dans une forme arabe partagée avec d’autres régions. Les formulations peuvent varier selon les familles et les villes. Les explications donnent le sens figuré plutôt qu’une traduction mot à mot.</p></div>
+		</section>
+		<section class="catalog" id="collection" aria-labelledby="collection-title">
+			<div class="wrap">
+				<div class="section-heading"><div class="section-label">Six thèmes à découvrir</div><h2 id="collection-title">Choisir une idée</h2><p>Filtrez par catégorie ou recherchez un mot dans la formule, sa translittération ou son explication.</p></div>
+				<form class="filters" role="search" onsubmit="return false">
+					<label for="proverb-search">Rechercher<input id="proverb-search" type="search" placeholder="Ex. miel, patience, voisin" autocomplete="off"></label>
+					<label for="category-filter">Catégorie<select id="category-filter"><option value="all">Toutes les catégories</option><option value="patience">Patience</option><option value="effort">Effort</option><option value="entraide">Entraide</option><option value="sagesse">Sagesse</option><option value="voisinage">Voisinage</option><option value="optimisme">Optimisme</option></select></label>
+					<button id="clear-filters" type="button">Effacer les filtres</button>
+				</form>
+				<p class="results" id="filter-status" aria-live="polite"></p>
+				<div class="proverb-grid" id="proverb-grid">
+					<article class="proverb-card" data-category="patience" data-search="الصبر مفتاح الفرج sabr miftah al faraj patience soulagement patience relief paciencia">
+						<div class="proverb-head"><span class="proverb-symbol" aria-hidden="true">⌛</span><div><span class="category">Patience</span><h3>La patience ouvre une issue</h3></div></div>
+						<p class="proverb-arabic" lang="ar" dir="rtl">الصبر مفتاح الفرج</p><p class="transliteration" lang="ar-Latn">Aṣ-ṣabr miftāḥ al-faraj</p>
+						<div class="explanations"><div class="explanation" lang="ar" dir="rtl"><h4>العربية</h4><p>يدعو المثل إلى التحمّل والتريّث؛ فالصبر يساعد على تجاوز الشدائد وانتظار الفرج.</p></div><div class="explanation" lang="fr"><h4>Français</h4><p>Garder patience aide à traverser les moments difficiles; une situation peut finir par s’améliorer.</p></div><div class="explanation" lang="es"><h4>Español</h4><p>La paciencia ayuda a atravesar los momentos difíciles; con el tiempo, la situación puede mejorar.</p></div><div class="explanation" lang="en"><h4>English</h4><p>Patience helps us endure difficult times; with time, a way through may appear.</p></div></div>
+						<p class="note">Formule proverbiale largement partagée dans les régions arabophones, aussi connue au Maroc.</p>
+					</article>
+					<article class="proverb-card" data-category="effort" data-search="اللي بغا العسل يصبر لقريص النحل lli bgha l3سل yṣber lqriṣ n nḥel miel abeille effort travail honey bee effort work">
+						<div class="proverb-head"><span class="proverb-symbol" aria-hidden="true">✿</span><div><span class="category">Effort</span><h3>Le miel et les abeilles</h3></div></div>
+						<p class="proverb-arabic" lang="ar" dir="rtl">اللي بغا العسل يصبر لقريص النحل</p><p class="transliteration" lang="ar-Latn">Lli bgha l-ʿasal, yṣber l-qriṣ n-nḥel</p>
+						<div class="explanations"><div class="explanation" lang="ar" dir="rtl"><h4>العربية</h4><p>من أراد بلوغ غايته فعليه أن يتحمّل ما يتطلّبه الطريق إليها من تعب وصعوبات.</p></div><div class="explanation" lang="fr"><h4>Français</h4><p>Pour obtenir ce que l’on désire, il faut accepter les efforts et les difficultés qui accompagnent le chemin.</p></div><div class="explanation" lang="es"><h4>Español</h4><p>Para conseguir lo que se desea, hay que aceptar el esfuerzo y las dificultades del camino.</p></div><div class="explanation" lang="en"><h4>English</h4><p>To reach a valued goal, one must accept the effort and difficulties along the way.</p></div></div>
+						<p class="note">Une image du quotidien rural : le miel vient avec le risque des piqûres.</p>
+					</article>
+					<article class="proverb-card" id="entraide" data-category="entraide" data-search="يد وحدة ما تصفقش yed waḥda ma tṣeffeqš main hand clap cooperation solidarité teamwork">
+						<div class="proverb-head"><span class="proverb-symbol" aria-hidden="true">✋</span><div><span class="category">Entraide</span><h3>Une main ne peut pas applaudir seule</h3></div></div>
+						<p class="proverb-arabic" lang="ar" dir="rtl">يد وحدة ما تصفقش</p><p class="transliteration" lang="ar-Latn">Yed waḥda ma tṣeffeqš</p>
+						<div class="explanations"><div class="explanation" lang="ar" dir="rtl"><h4>العربية</h4><p>لا ينجح العمل الجماعي بجهد شخص واحد؛ فالتعاون وتبادل المساعدة ضروريان.</p></div><div class="explanation" lang="fr"><h4>Français</h4><p>Une personne ne peut pas tout accomplir seule: la coopération et l’entraide sont nécessaires.</p></div><div class="explanation" lang="es"><h4>Español</h4><p>Una sola persona no puede hacerlo todo: la cooperación y la ayuda mutua son necesarias.</p></div><div class="explanation" lang="en"><h4>English</h4><p>One person cannot do everything alone; cooperation and mutual support matter.</p></div></div>
+						<p class="note">Une formule imagée sur l’importance de joindre ses forces.</p>
+					</article>
+					<article class="proverb-card" data-category="sagesse" data-search="اللي فاتك بليلة فاتك بحيلة lli fatk b-lila fatk b-ḥila nuit ruse expérience sagesse experience wisdom">
+						<div class="proverb-head"><span class="proverb-symbol" aria-hidden="true">☾</span><div><span class="category">Sagesse</span><h3>Une nuit d’avance, une expérience de plus</h3></div></div>
+						<p class="proverb-arabic" lang="ar" dir="rtl">اللي فاتك بليلة فاتك بحيلة</p><p class="transliteration" lang="ar-Latn">Lli fatk b-lila, fatk b-ḥila</p>
+						<div class="explanations"><div class="explanation" lang="ar" dir="rtl"><h4>العربية</h4><p>من سبقك زمناً قد اكتسب تجربة ومعرفة تساعدانه على التصرّف بحكمة.</p></div><div class="explanation" lang="fr"><h4>Français</h4><p>Une personne qui a davantage d’expérience a souvent appris à mieux anticiper les situations.</p></div><div class="explanation" lang="es"><h4>Español</h4><p>Quien tiene más experiencia suele haber aprendido a prever mejor las situaciones.</p></div><div class="explanation" lang="en"><h4>English</h4><p>Someone with more experience has often learned to anticipate situations more wisely.</p></div></div>
+						<p class="note">La formule joue sur la rime entre « nuit » et « astuce » dans la darija.</p>
+					</article>
+					<article class="proverb-card" data-category="voisinage" data-search="الجار قبل الدار ljar qbel ddar voisin maison voisinage comunidad vecino neighbor house community">
+						<div class="proverb-head"><span class="proverb-symbol" aria-hidden="true">⌂</span><div><span class="category">Voisinage</span><h3>Le voisin avant la maison</h3></div></div>
+						<p class="proverb-arabic" lang="ar" dir="rtl">الجار قبل الدار</p><p class="transliteration" lang="ar-Latn">L-jār qbel d-dār</p>
+						<div class="explanations"><div class="explanation" lang="ar" dir="rtl"><h4>العربية</h4><p>حُسن الجوار والعلاقات الطيبة من الأمور التي ينبغي التفكير فيها قبل اختيار المسكن.</p></div><div class="explanation" lang="fr"><h4>Français</h4><p>La qualité du voisinage compte autant que le logement; mieux vaut penser aux relations avant de choisir une maison.</p></div><div class="explanation" lang="es"><h4>Español</h4><p>La calidad del vecindario importa tanto como la vivienda; conviene pensar en la convivencia antes de elegir casa.</p></div><div class="explanation" lang="en"><h4>English</h4><p>Good neighbors matter as much as the home itself; consider the community when choosing where to live.</p></div></div>
+						<p class="note">Proverbe connu au Maroc et dans d’autres régions du monde arabe.</p>
+					</article>
+					<article class="proverb-card" data-category="optimisme" data-search="كل تأخيرة فيها خيرة kul ta2khira fiha khira retard bien attente optimisme delay good luck optimism">
+						<div class="proverb-head"><span class="proverb-symbol" aria-hidden="true">☀</span><div><span class="category">Optimisme</span><h3>Un retard peut cacher un bien</h3></div></div>
+						<p class="proverb-arabic" lang="ar" dir="rtl">كل تأخيرة فيها خيرة</p><p class="transliteration" lang="ar-Latn">Kul taʾkhira fiha khira</p>
+						<div class="explanations"><div class="explanation" lang="ar" dir="rtl"><h4>العربية</h4><p>يشجّع المثل على التفاؤل؛ فقد يحمل التأخير أمراً أفضل لم يكن واضحاً في البداية.</p></div><div class="explanation" lang="fr"><h4>Français</h4><p>Cette expression invite à rester optimiste: un contretemps peut parfois mener à une meilleure issue.</p></div><div class="explanation" lang="es"><h4>Español</h4><p>Esta expresión invita al optimismo: un retraso puede conducir a un resultado mejor de lo esperado.</p></div><div class="explanation" lang="en"><h4>English</h4><p>This saying encourages optimism: a delay may sometimes lead to a better outcome than expected.</p></div></div>
+						<p class="note">La rime entre « taʾkhira » (retard) et « khira » (bien) facilite sa mémorisation.</p>
+					</article>
+				</div>
+				<p class="no-results" id="no-results" hidden>Aucun proverbe ne correspond. Essayez un autre mot ou une autre catégorie.</p>
+			</div>
+		</section>
+		<section class="closing" aria-labelledby="closing-title"><div class="wrap closing-inner"><div><div class="eyebrow">Des paroles qui se transmettent</div><h2 id="closing-title">À lire, à dire, à partager</h2></div><p>Les proverbes évoluent avec les personnes qui les utilisent. Les formulations en darija peuvent changer d’une région ou d’une famille à l’autre; ici, le sens compte autant que les mots.</p></div></section>
+	</main>
+	<footer><div class="wrap footer-inner"><div class="footer-brand">MAROC <span>2030</span> · Proverbes et expressions</div><a href="index.html#accueil">Retour à l’accueil</a></div></footer>
+	<script>
+		const body=document.body;
+		const root=document.documentElement;
+		const navigation=document.querySelector('#main-nav');
+		const menuButton=document.querySelector('.menu-btn');
+		const searchInput=document.querySelector('#proverb-search');
+		const categoryFilter=document.querySelector('#category-filter');
+		const cards=[...document.querySelectorAll('.proverb-card')];
+		const status=document.querySelector('#filter-status');
+		const noResults=document.querySelector('#no-results');
+		const displayStatus=document.querySelector('#display-status');
+		const contrastButton=document.querySelector('#contrast-toggle');
+		const motionButton=document.querySelector('#motion-toggle');
+		let textScale=1;
+		function filterCards(){
+			const query=searchInput.value.trim().toLocaleLowerCase('fr');
+			const category=categoryFilter.value;
+			let visible=0;
+			for(const card of cards){
+				const matchesQuery=card.dataset.search.toLocaleLowerCase('fr').includes(query);
+				const matchesCategory=category==='all'||card.dataset.category===category;
+				card.hidden=!(matchesQuery&&matchesCategory);
+				if(!card.hidden)visible++;
+			}
+			status.textContent=visible+' proverbe'+(visible===1?' affiché':'s affichés');
+			noResults.hidden=visible!==0;
+		}
+		searchInput.addEventListener('input',filterCards);
+		categoryFilter.addEventListener('change',filterCards);
+		document.querySelector('#clear-filters').addEventListener('click',()=>{searchInput.value='';categoryFilter.value='all';filterCards();searchInput.focus();});
+		filterCards();
+		document.querySelector('#text-smaller').addEventListener('click',()=>{textScale=Math.max(.85,Math.round((textScale-.1)*100)/100);root.style.setProperty('--scale',textScale);displayStatus.textContent='Taille du texte : '+Math.round(textScale*100)+' %';});
+		document.querySelector('#text-larger').addEventListener('click',()=>{textScale=Math.min(1.3,Math.round((textScale+.1)*100)/100);root.style.setProperty('--scale',textScale);displayStatus.textContent='Taille du texte : '+Math.round(textScale*100)+' %';});
+		contrastButton.addEventListener('click',()=>{const enabled=body.classList.toggle('high-contrast');contrastButton.setAttribute('aria-pressed',String(enabled));displayStatus.textContent=enabled?'Contraste élevé activé':'Contraste élevé désactivé';});
+		motionButton.addEventListener('click',()=>{const enabled=body.classList.toggle('reduce-motion');motionButton.setAttribute('aria-pressed',String(enabled));motionButton.setAttribute('aria-label',enabled?'Reprendre les animations':'Réduire les animations');displayStatus.textContent=enabled?'Animations réduites':'Animations normales';});
+		document.querySelector('#reset-display').addEventListener('click',()=>{textScale=1;root.style.setProperty('--scale',1);body.classList.remove('high-contrast','reduce-motion');contrastButton.setAttribute('aria-pressed','false');motionButton.setAttribute('aria-pressed','false');motionButton.setAttribute('aria-label','Réduire les animations');displayStatus.textContent='Affichage réinitialisé';});
+		menuButton.addEventListener('click',()=>{const isOpen=navigation.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(isOpen));menuButton.setAttribute('aria-label',isOpen?'Fermer le menu':'Ouvrir le menu');});
+		navigation.addEventListener('click',event=>{if(event.target.closest('a')){navigation.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Ouvrir le menu');}});
+	</script>
+	<script src="assistant-site-data.js"></script>
+	<script src="assistant-site-about-data.js"></script>
+	<script src="assistant-site.js"></script>
+</body>
+</html>

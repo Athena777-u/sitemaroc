@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="theme-color" content="#07130f">
+		<meta name="description" content="Visitez le Musée du Football Marocain 3D : stades, joueurs, clubs, trophées et moments historiques dans une expérience immersive.">
+		<title>Musée du Football Marocain · Expérience 3D</title>
+		<link rel="preconnect" href="https://upload.wikimedia.org">
+		<link rel="preconnect" href="https://thumb.wikimedia.org">
+		<link rel="stylesheet" href="./assets/museum.css">
+		<script src="./assets/museum.js" defer></script>
+	</head>
+	<body>
+		<main class="museum" id="museum">
+			<div class="world" id="world" aria-label="Musée virtuel en trois dimensions">
+				<div class="world-loading" id="world-loading">
+					<span class="loading-mark">✳</span>
+					<span>Préparation des galeries</span>
+					<span class="loading-track"><i></i></span>
+				</div>
+			</div>
+
+			<header class="topbar">
+				<button class="brand brand-home" id="brand-home" type="button" aria-label="Revenir à l’accueil du musée">
+					<span class="brand-mark">م</span>
+					<span class="brand-name">MUSÉE <b>DU FOOTBALL</b><small>MAROC · EXPÉRIENCE 3D</small></span>
+				</button>
+				<div class="top-location" aria-live="polite">
+					<span class="live-dot"></span>
+					<span id="location-name">GRANDE ROTONDE</span>
+				</div>
+				<div class="top-actions">
+					<button class="icon-button" id="sound-toggle" type="button" aria-pressed="false" aria-label="Activer les sons d’interface">♪<span class="button-label">Son désactivé</span></button>
+					<button class="icon-button" id="help-open" type="button" aria-label="Afficher les commandes">?<span class="button-label">Aide</span></button>
+				</div>
+			</header>
+
+			<aside class="museum-mark" aria-hidden="true"><span>المغرب</span><i></i><span>2030</span></aside>
+
+			<section class="welcome-screen" id="welcome" aria-labelledby="welcome-title">
+				<div class="welcome-card">
+					<p class="eyebrow"><span></span> RABAT · CASABLANCA · TOUT LE MAROC</p>
+					<h1 id="welcome-title">Une passion.<br><em>Un peuple.</em><br>Une histoire.</h1>
+					<p class="welcome-copy">Entrez dans un musée vivant, façonné par les exploits des Lions de l’Atlas et les voix de leurs tribunes.</p>
+					<button class="enter-button" id="enter-museum" type="button"><span>Visiter le musée</span><b aria-hidden="true">↗</b></button>
+					<div class="welcome-meta"><span>5 GALERIES IMMERSIVES</span><span>·</span><span>VISITE LIBRE</span></div>
+				</div>
+				<div class="welcome-decoration" aria-hidden="true"><span>35°46′ N</span><span>07°34′ W</span></div>
+			</section>
+
+			<div class="scene-caption" id="scene-caption" aria-live="polite">
+				<span class="caption-index" id="caption-index">00 / 05</span>
+				<div><strong id="caption-title">Grande rotonde</strong><span id="caption-description">Le cœur du football marocain</span></div>
+			</div>
+
+			<nav class="room-nav" id="room-nav" aria-label="Salles du musée">
+				<button class="room-link is-active" type="button" data-room="lobby" aria-pressed="true"><span>00</span><b>Accueil</b></button>
+				<button class="room-link" type="button" data-room="stadiums" aria-pressed="false"><span>01</span><b>Stades</b></button>
+				<button class="room-link" type="button" data-room="players" aria-pressed="false"><span>02</span><b>Joueurs</b></button>
+				<button class="room-link" type="button" data-room="clubs" aria-pressed="false"><span>03</span><b>Clubs</b></button>
+				<button class="room-link" type="button" data-room="trophies" aria-pressed="false"><span>04</span><b>Trophées</b></button>
+				<button class="room-link" type="button" data-room="history" aria-pressed="false"><span>05</span><b>Histoire</b></button>
+			</nav>
+
+			<div class="interaction-hint" id="interaction-hint">
+				<span class="hint-reticle">⌖</span>
+				<span>Glissez pour regarder <i>·</i> WASD pour avancer <i>·</i> Cliquez sur une œuvre</span>
+			</div>
+
+			<div class="toast" id="toast" role="status" aria-live="polite"></div>
+			<div class="detail-backdrop" id="detail-backdrop" hidden>
+				<section class="detail-dialog" id="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+					<button class="dialog-close" id="detail-close" type="button" aria-label="Fermer la fiche">×</button>
+					<div class="detail-image-wrap"><img class="detail-image" id="detail-image" alt=""><span class="detail-image-tag" id="detail-tag"></span></div>
+					<div class="detail-content">
+						<p class="detail-kicker" id="detail-kicker"></p>
+						<h2 id="detail-title"></h2>
+						<p class="detail-description" id="detail-description"></p>
+						<dl class="detail-facts" id="detail-facts"></dl>
+						<a class="detail-source" id="detail-source" target="_blank" rel="noopener noreferrer" hidden>Consulter la source ↗</a>
+						<p class="photo-credit" id="photo-credit"></p>
+					</div>
+				</section>
+			</div>
+
+			<aside class="help-panel" id="help-panel" hidden aria-labelledby="help-title">
+				<button class="dialog-close" id="help-close" type="button" aria-label="Fermer l’aide">×</button>
+				<p class="eyebrow"><span></span> GUIDE DE VISITE</p>
+				<h2 id="help-title">Prenez place.</h2>
+				<div class="help-row"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Se déplacer dans la salle</span></div>
+				<div class="help-row"><span class="mouse-icon">↔</span><span>Glisser pour orienter le regard</span></div>
+				<div class="help-row"><kbd>1</kbd>–<kbd>5</kbd><span>Rejoindre directement une galerie</span></div>
+				<div class="help-row"><kbd>ESC</kbd><span>Fermer une fiche ou le guide</span></div>
+				<p class="help-note">Sur téléphone, faites glisser la scène et utilisez le menu des salles. Le son reste désactivé tant que vous ne l’activez pas.</p>
+			</aside>
+
+			<footer class="museum-footer">
+				<span>UN HÉRITAGE EN MOUVEMENT</span>
+				<span class="footer-divider"></span>
+				<a href="https://www.fifa.com/en/tournaments/mens/worldcup/2022/articles/morocco-first-african-team-semi-finals" target="_blank" rel="noopener noreferrer">SOURCES & REPÈRES ↗</a>
+			</footer>
+		</main>
+	</body>
+</html>

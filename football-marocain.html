@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#071823">
+	<meta name="description" content="Visitez le musée virtuel du football marocain : équipes, champions, figures célèbres et trophées.">
+	<title>Musée du football marocain — Maroc 2030</title>
+	<link rel="stylesheet" href="assistant-site.css">
+	<style>
+		:root{--green:#123c35;--red:#c84335;--gold:#e5b968;--cream:#f7f3e9;--ink:#172a27;--muted:#66736d;--night:#071823;--blue:#124b7a;--cyan:#4bc5e8;--shadow:0 18px 48px #163c3020;--scale:1}
+		*{box-sizing:border-box}
+		html{font-size:calc(100% * var(--scale));scroll-behavior:smooth;scroll-padding-top:82px}
+		body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+		a{color:inherit;text-decoration:none}
+		button{font:inherit}
+		:focus-visible{outline:3px solid #d34736;outline-offset:3px}
+		.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+		.skip-link{position:absolute;left:12px;top:-60px;z-index:20;padding:10px 15px;background:#fff;color:var(--green);font-weight:800}
+		.skip-link:focus{top:12px}
+		header{position:sticky;top:0;z-index:10;background:#f7f3e9ed;backdrop-filter:blur(14px);border-bottom:1px solid #163c3012}
+		.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+		.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.04em;font-size:1.08rem}
+		.brand-mark{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:var(--gold);font-size:1.18rem}
+		.brand span:last-child{color:var(--red)}
+		nav{display:flex;align-items:center;gap:19px;font-size:.86rem;font-weight:650}
+		nav a:hover,nav a:focus-visible{color:var(--red)}
+		.nav-cta{padding:9px 14px;border:1px solid #123c3540;border-radius:99px}
+		.menu-btn{display:none;border:0;background:transparent;color:var(--green);font-size:1.6rem;cursor:pointer}
+		.access-tools{border-bottom:1px solid #163c3012;background:#e9e2d2}
+		.tools-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0}
+		.tools-label{font-weight:800;font-size:.78rem;color:var(--green)}
+		.tool-buttons{display:flex;flex-wrap:wrap;gap:7px}
+		.tool-buttons button{border:1px solid #123c3560;background:#fff;color:var(--ink);border-radius:4px;padding:6px 9px;font-weight:700;font-size:.75rem;cursor:pointer}
+		.tool-buttons button:hover,.tool-buttons button[aria-pressed="true"]{background:var(--green);color:white;border-color:var(--green)}
+		.tool-status,.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+		.hero{position:relative;isolation:isolate;overflow:hidden;min-height:570px;display:flex;align-items:center;background:var(--night);color:white}
+		.hero:before{content:"";position:absolute;z-index:-2;inset:0;background:linear-gradient(90deg,#06131cf5 0%,#071823d9 46%,#07182355 100%),url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=2000&q=85") center 48%/cover}
+		.hero:after{content:"";position:absolute;z-index:-1;right:9%;top:13%;width:350px;height:350px;border:1px solid #55c5f755;border-radius:50%;box-shadow:0 0 0 35px #55c5f714,0 0 0 72px #55c5f70b,0 0 70px #1885d933}
+		.hero-content{padding:80px 0;max-width:760px}
+		.kicker,.section-kicker{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:.72rem;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+		.kicker:before{content:"";width:25px;height:2px;background:var(--gold)}
+		h1,h2,h3,p{margin-top:0}
+		h1{max-width:700px;margin:18px 0;font-size:clamp(3.2rem,8vw,7.3rem);line-height:.91;letter-spacing:-.075em}
+		h1 span{display:block;color:#70d5f0}
+		.hero-copy{max-width:530px;margin:0 0 26px;color:#d4e0e7;font-size:1.08rem}
+		.hero-link{display:inline-flex;align-items:center;gap:10px;padding:12px 17px;border:1px solid #ffffff72;border-radius:3px;color:#fff;font-size:.86rem;font-weight:800;transition:background .2s}
+		.hero-link:hover{background:#ffffff18}
+		.hero-stamp{position:absolute;right:6%;bottom:36px;color:#ffffffbb;font-size:.69rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;writing-mode:vertical-rl}
+		.stadium-experience{position:relative;isolation:isolate;overflow:hidden;padding:66px 0 72px;background:radial-gradient(ellipse at 74% 48%,#15517a 0,#0a2b47 35%,#071b2b 75%);color:#fff}
+		.stadium-experience:before{position:absolute;z-index:-1;inset:0;content:"";opacity:.18;background-image:linear-gradient(#8edfff16 1px,transparent 1px),linear-gradient(90deg,#8edfff16 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,transparent,#000 35%,#000)}
+		.stadium-grid{display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:28px}
+		.stadium-copy{position:relative;z-index:2}
+		.stadium-index{display:inline-flex;align-items:center;gap:9px;color:#9bd9ee;font-size:.68rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+		.stadium-index:before{width:24px;height:2px;background:#e5b968;content:""}
+		.stadium-copy h2{max-width:470px;margin:17px 0 14px;font-size:clamp(2.2rem,4.7vw,4.3rem);line-height:.98;letter-spacing:-.065em}
+		.stadium-copy h2 span{color:#74d7f0}
+		.stadium-copy>p{max-width:410px;margin:0;color:#c5d8e2;font-size:.92rem}
+		.stadium-facts{display:flex;flex-wrap:wrap;gap:10px 20px;margin:22px 0 25px;color:#dcebf1;font-size:.76rem}
+		.stadium-facts span{display:flex;align-items:center;gap:7px}
+		.stadium-facts span:before{width:6px;height:6px;border-radius:50%;background:#e5b968;box-shadow:0 0 10px #e5b96899;content:""}
+		.stadium-controls{display:flex;flex-wrap:wrap;gap:8px}
+		.stadium-controls button,.stadium-controls a{display:inline-flex;min-height:42px;align-items:center;justify-content:center;gap:8px;padding:9px 13px;border:1px solid #a9d8e966;border-radius:4px;background:#071b2b80;color:#fff;font-size:.78rem;font-weight:800;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+		.stadium-controls button:hover,.stadium-controls a:hover{transform:translateY(-2px);border-color:#8ce5f7;background:#15517a}
+		.stadium-controls .scene-link{border-color:#e5b968;background:#e5b968;color:#14252d}
+		.stadium-controls .scene-link:hover{background:#f1ce86}
+		.stadium-controls button[aria-pressed="true"]{border-color:#8ce5f7;background:#a5eaff;color:#061722}
+		.stadium-controls button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+		.stadium-status{min-height:1.35em;margin:10px 0 0;color:#a8c9d8;font-size:.72rem}
+		.stadium-view{position:relative;min-width:0;height:390px;display:grid;place-items:center;perspective:1050px;perspective-origin:50% 45%;isolation:isolate}
+		.stadium-view:before{position:absolute;z-index:-1;width:76%;height:46%;border-radius:50%;background:#39b6df22;filter:blur(55px);content:""}
+		.stadium-view:after{position:absolute;right:13%;bottom:5%;left:13%;height:16%;border-radius:50%;background:#0007;filter:blur(20px);content:""}
+		.stadium-art{position:relative;z-index:1;width:min(100%,670px);transform:rotateX(56deg) rotateZ(var(--orbit,-24deg));transform-style:preserve-3d;filter:drop-shadow(0 26px 26px #020c18a8);transition:transform .75s cubic-bezier(.2,.8,.2,1)}
+		.stadium-art svg{display:block;width:100%;overflow:visible}
+		.stadium-art .arena-light{transform-box:fill-box;transform-origin:center;animation:light-pulse 3s ease-in-out infinite alternate}
+		.stadium-art .arena-light:nth-child(even){animation-delay:1.2s}
+		.stadium-art .crowd-glow{animation:crowd-glow 4.5s ease-in-out infinite alternate}
+		.scene-float{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid #bceaff40;border-radius:5px;background:#071b2bd9;box-shadow:0 12px 30px #020c1866;backdrop-filter:blur(10px);animation:float-card 5s ease-in-out infinite}
+		.scene-float--top{top:12%;right:2%}
+		.scene-float--bottom{bottom:12%;left:1%;animation-delay:-2.2s}
+		.scene-float-icon{display:grid;width:35px;height:35px;place-items:center;border-radius:50%;background:#e5b968;color:#092033;font-size:1.05rem}
+		.scene-float strong,.scene-float small{display:block}
+		.scene-float strong{font-size:.77rem;line-height:1.25}
+		.scene-float small{margin-top:3px;color:#a9c5d3;font-size:.65rem}
+		@keyframes float-card{0%,100%{translate:0 0}50%{translate:0 -8px}}
+		@keyframes light-pulse{from{opacity:.52}to{opacity:1}}
+		@keyframes crowd-glow{from{opacity:.5}to{opacity:.95}}
+		.stadium-experience.scene-stopped .stadium-art .arena-light,.stadium-experience.scene-stopped .stadium-art .crowd-glow,.stadium-experience.scene-stopped .scene-float{animation-play-state:paused}
+		.stadium-experience.scene-stopped .stadium-art .arena-light,.stadium-experience.scene-stopped .stadium-art .crowd-glow{opacity:.75}
+		.intro{padding:50px 0 45px}
+		.intro-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
+		.section-kicker{color:var(--red)}
+		.intro h2,.room-heading h2{margin:9px 0 0;font-size:clamp(1.9rem,4vw,3rem);line-height:1.04;letter-spacing:-.055em}
+		.intro-copy{margin:0;color:var(--muted);font-size:.98rem}
+		.room{position:relative;overflow:hidden;padding:70px 0 78px;background:radial-gradient(ellipse at 76% 18%,#17629a 0,#0d3151 29%,#081d30 68%,#061722 100%);color:#fff}
+		.room:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(#69c9f015 1px,transparent 1px),linear-gradient(90deg,#69c9f015 1px,transparent 1px);background-size:45px 45px;mask-image:linear-gradient(90deg,transparent,#000 38%,#000)}
+		.room .wrap{position:relative}
+		.room-topline{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:31px;color:#98cbe0;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+		.room-topline span:last-child{color:#d7e8ef}
+		.room-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:26px}
+		.room-heading h2{margin-top:7px;color:#fff}
+		.room-heading p{max-width:520px;margin:0;color:#c0d3df;font-size:.9rem}
+		.tag-list{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 36px;padding:0;list-style:none}
+		.tag{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid #b8d7e657;border-radius:99px;background:#061a2b85;color:#e3eff5;font-size:.81rem;font-weight:800;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+		.tag:hover{transform:translateY(-2px);border-color:#72d7f0}
+		.tag[aria-selected="true"]{border-color:#7cdef3;background:#a5eaff;color:#061722;box-shadow:0 0 24px #4cccf344}
+		.tag-index{font-size:.68rem;opacity:.7}
+		.exhibit-wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;perspective:1400px;transform-style:preserve-3d}
+		.exhibit{min-width:0;background:#f2f0e9;color:#14252d;box-shadow:0 14px 35px #020d1660;transform-style:preserve-3d;transition:transform .35s,box-shadow .35s}
+		.exhibit:hover,.exhibit:focus-within{transform:translateY(-8px) rotateX(3deg) rotateY(-2deg) translateZ(14px);box-shadow:0 24px 45px #020d1680}
+		.exhibit:nth-child(even):hover,.exhibit:nth-child(even):focus-within{transform:translateY(-8px) rotateX(3deg) rotateY(2deg) translateZ(14px)}
+		.exhibit-photo{position:relative;height:220px;overflow:hidden;background:linear-gradient(135deg,#164f78,#071823)}
+		.exhibit-photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#071823ad)}
+		.exhibit-photo img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.8);transition:transform .45s}
+		.exhibit-photo--contained:after{display:none}
+		.exhibit-photo--contained img{object-fit:contain;filter:none;padding:26px}
+		.exhibit-photo--contained .exhibit-number,.exhibit-photo--contained .exhibit-date{padding:4px 7px;border-radius:3px;background:#071823cc;text-shadow:none}
+		.exhibit:hover .exhibit-photo img{transform:scale(1.04)}
+		.exhibit-number{position:absolute;z-index:1;top:12px;left:13px;color:#fff;font-size:.67rem;font-weight:900;letter-spacing:.12em;text-shadow:0 1px 5px #000}
+		.exhibit-date{position:absolute;z-index:1;right:12px;bottom:10px;color:#fff;font-size:.72rem;font-weight:850;letter-spacing:.06em}
+		.exhibit-copy{min-height:190px;padding:17px 17px 19px;border-top:3px solid var(--cyan)}
+		.exhibit-type{display:block;margin-bottom:8px;color:#1b6686;font-size:.63rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+		.exhibit h3{margin:0 0 8px;font-size:1.08rem;line-height:1.15;letter-spacing:-.03em}
+		.exhibit p{margin:0;color:#53636b;font-size:.8rem;line-height:1.55}
+		.exhibit .exhibit-credit{margin-top:11px;padding-top:9px;border-top:1px solid #14252d20;font-size:.67rem}
+		.exhibit-credit a{color:#1b6686;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+		.live-status{min-height:1.4em;margin:19px 0 0;color:#b9d1df;font-size:.78rem}
+		.timeline{padding:75px 0 82px;background:#e9e2d2}
+		.timeline-head{max-width:700px;margin-bottom:37px}
+		.timeline-head h2{margin:10px 0 12px;color:var(--ink);font-size:clamp(2rem,4vw,3.3rem);line-height:1.02;letter-spacing:-.06em}
+		.timeline-head p{margin:0;color:var(--muted)}
+		.timeline-globe{position:relative;isolation:isolate;width:min(440px,calc(100vw - 56px));aspect-ratio:1;margin:4px auto 42px;overflow:hidden;border:1px solid #b5e5f1;border-radius:50%;box-shadow:inset -42px -24px 58px #041b3999,inset 14px 12px 24px #d8f8ff55,0 25px 48px #123c3540;background:radial-gradient(ellipse at 34% 26%,#ffffff55 0 1%,transparent 24%),radial-gradient(ellipse 14% 20% at 30% 40%,#a8d280 0 60%,transparent 65%),radial-gradient(ellipse 9% 15% at 48% 58%,#83bd6e 0 60%,transparent 66%),radial-gradient(ellipse 12% 9% at 65% 35%,#9cca74 0 60%,transparent 66%),radial-gradient(ellipse 8% 12% at 72% 67%,#8cbd70 0 60%,transparent 66%),radial-gradient(circle at 32% 27%,#75cce4 0,#257ca5 49%,#0a3b66 100%)}
+		.timeline-globe:before{content:"";position:absolute;z-index:0;inset:0 25%;border:1px solid #dff7ff58;border-radius:50%;box-shadow:0 0 0 1px #0e4b7255;pointer-events:none}
+		.timeline-globe:after{content:"";position:absolute;z-index:0;inset:31% 0;border-top:1px solid #dff7ff55;border-bottom:1px solid #dff7ff55;border-radius:50%;pointer-events:none}
+		.globe-route{position:absolute;z-index:1;inset:0;width:100%;height:100%;pointer-events:none}
+		.globe-route path{fill:none;stroke:#f2d47b;stroke-width:1;stroke-dasharray:1.2 1.8;stroke-linecap:round;filter:drop-shadow(0 1px 2px #062743)}
+		.globe-date{position:absolute;z-index:2;display:grid;place-items:center;min-width:60px;height:36px;padding:0 8px;transform:translate(-50%,-50%);border:1px solid #d8f3ffb3;border-radius:99px;background:#082c4ade;color:#fff;font-size:.84rem;font-weight:900;letter-spacing:.04em;text-shadow:0 1px 3px #001d2d;box-shadow:0 4px 10px #00213e66,inset 0 1px #ffffff3d}
+		.globe-date--1956{left:22%;top:32%}
+		.globe-date--1970{left:50%;top:20%}
+		.globe-date--1976{left:74%;top:35%}
+		.globe-date--1986{left:34%;top:62%}
+		.globe-date--2022{left:65%;top:75%}
+		.globe-date--2025{left:32%;top:83%}
+		.timeline-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+		.moment{padding:17px 15px 19px;border:1px solid #123c3517;border-top:3px solid var(--green-light);border-radius:4px;background:#fffefaad;box-shadow:0 12px 25px #123c3510}
+		.moment:nth-child(3n+1){border-top-color:var(--red)}
+		.moment:nth-child(3n+2){border-top-color:#2685a8}
+		.high-contrast .timeline-globe{border-color:#ffec00}
+		.high-contrast .globe-date{border-color:#ffec00;background:#000;color:#ffec00}
+		.high-contrast .moment{border-color:#ffec00;background:#000}
+		.moment h3{margin:0 0 8px;font-size:.95rem;line-height:1.2}
+		.moment p{margin:0;color:var(--muted);font-size:.8rem}
+		.closing{padding:70px 0;background:var(--night);color:white}
+		.closing-inner{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+		.closing h2{margin:10px 0 0;font-size:clamp(2rem,4vw,3.1rem);line-height:1;letter-spacing:-.06em}
+		.closing p{margin:0;color:#c5d5df}
+		footer{padding:24px 0;background:#0d2f2a;color:#c6d3cc;font-size:.8rem}
+		.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:15px}
+		.footer-brand{font-weight:850;color:#fff}
+		.footer-brand span{color:var(--gold)}
+		.high-contrast{--cream:#000;--ink:#fff;--muted:#fff;background:#000;color:#fff}
+		.high-contrast header,.high-contrast .access-tools,.high-contrast .exhibit,.high-contrast .timeline{background:#000;color:#fff;border-color:#ffec00}
+		.high-contrast nav a,.high-contrast .brand,.high-contrast .exhibit h3,.high-contrast .timeline h2,.high-contrast .timeline h3,.high-contrast footer{color:#ffec00}
+		.high-contrast .exhibit p,.high-contrast .moment p{color:#fff}
+		.high-contrast .exhibit-credit a{color:#ffec00}
+		.high-contrast .tool-buttons button{background:#000;color:#fff;border-color:#ffec00}
+		.high-contrast .tool-buttons button[aria-pressed="true"]{background:#ffec00;color:#000}
+		.high-contrast .room{background:#000;border-block:2px solid #ffec00}
+		.reduce-motion,.reduce-motion *,.reduce-motion *:before,.reduce-motion *:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+		.reduce-motion .exhibit:hover,.reduce-motion .exhibit:focus-within{transform:none}
+		@media(max-width:900px){nav{gap:11px;font-size:.78rem}.exhibit-wall{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline-grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.hero:after{right:-70px}.stadium-grid{grid-template-columns:.9fr 1.1fr;gap:10px}.stadium-view{height:340px}.scene-float--top{right:0}.scene-float--bottom{left:0}}
+		@media(max-width:650px){.wrap{width:min(100% - 32px,1160px)}.nav{height:66px}.menu-btn{display:block}nav{display:none;position:absolute;top:66px;left:0;right:0;padding:16px;background:var(--cream);border-bottom:1px solid #163c3012;flex-direction:column;align-items:stretch;gap:4px}nav.open{display:flex}nav a{padding:9px 12px}.nav-cta{text-align:center}.tools-inner{align-items:flex-start;flex-direction:column}.hero{min-height:520px}.hero-content{padding:67px 0}.hero-copy{font-size:1rem}.hero-stamp{display:none}.hero:after{top:auto;bottom:-180px;right:-140px;width:300px;height:300px}.stadium-experience{padding:48px 0 52px}.stadium-grid{grid-template-columns:1fr;gap:2px}.stadium-copy h2{max-width:520px}.stadium-view{height:clamp(255px,72vw,350px);margin-top:5px}.stadium-art{width:112%}.scene-float{padding:8px 10px}.scene-float--top{top:8%;right:-2%}.scene-float--bottom{bottom:8%;left:-2%}.scene-float-icon{width:30px;height:30px;font-size:.9rem}.scene-float strong{font-size:.7rem}.scene-float small{font-size:.61rem}.intro{padding:43px 0}.intro-grid,.closing-inner{grid-template-columns:1fr;gap:18px}.room{padding:52px 0 58px}.room-topline{align-items:flex-start;flex-direction:column;gap:4px}.room-heading{align-items:flex-start;flex-direction:column;gap:12px}.tag-list{margin-bottom:25px}.tag{padding:9px 12px}.exhibit-wall{grid-template-columns:1fr}.exhibit-photo{height:235px}.exhibit-copy{min-height:0}.timeline{padding:55px 0}.timeline-grid{grid-template-columns:1fr;border:0}.moment{padding:16px}.moment:before{display:none}.globe-date{min-width:54px;height:32px;padding:0 6px;font-size:.74rem}.timeline-globe{margin-bottom:32px}.closing{padding:53px 0}.footer-inner{align-items:flex-start;flex-direction:column}}
+		@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.exhibit:hover,.exhibit:focus-within{transform:none}}
+	</style>
+</head>
+<body>
+	<a class="skip-link" href="#contenu">Aller au contenu principal</a>
+	<header>
+		<div class="wrap nav">
+			<a class="brand" href="index.html#accueil" aria-label="Maroc 2030, retour à l’accueil"><span class="brand-mark">✳</span><span>MAROC <span>2030</span></span></a>
+			<button class="menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+			<nav id="main-nav" aria-label="Navigation principale">
+				<a href="index.html#histoire">Histoire</a><a href="art-marocain.html">Arts du Maroc</a><a href="musique-marocaine.html">Musique</a><a href="#collection">Musée du football</a><a href="index.html#vision">Horizon 2030</a><a href="a-propos.html" class="nav-cta">À propos</a>
+			</nav>
+		</div>
+	</header>
+	<aside class="access-tools" aria-label="Options d’accessibilité">
+		<div class="wrap tools-inner">
+			<span class="tools-label">Affichage</span>
+			<div class="tool-buttons">
+				<button type="button" id="text-smaller" aria-label="Réduire la taille du texte">A− Texte</button>
+				<button type="button" id="text-larger" aria-label="Agrandir la taille du texte">A+ Texte</button>
+				<button type="button" id="contrast-toggle" aria-pressed="false">Contraste élevé</button>
+				<button type="button" id="motion-toggle" aria-pressed="false">Réduire les animations</button>
+				<button type="button" id="reset-display">Réinitialiser</button>
+			</div>
+			<span class="tool-status" id="display-status" aria-live="polite"></span>
+		</div>
+	</aside>
+	<main id="contenu">
+		<section class="hero" aria-labelledby="page-title">
+			<div class="wrap hero-content">
+				<p class="kicker">Musée virtuel · Maroc</p>
+				<h1 id="page-title">Le football <span>marocain.</span></h1>
+				<p class="hero-copy">Des clubs historiques aux exploits des Lions de l’Atlas, entrez dans une galerie consacrée aux équipes, aux visages et aux trophées qui ont marqué le jeu.</p>
+				<a class="hero-link" href="#collection">Entrer dans le musée <span aria-hidden="true">↓</span></a>
+				<a class="hero-link" href="musee-football-3d/">Visiter le musée en 3D <span aria-hidden="true">↗</span></a>
+			</div>
+			<div class="hero-stamp">Une mémoire · Des générations · Un maillot</div>
+		</section>
+		<section class="stadium-experience" id="visite-3d" aria-labelledby="stadium-title">
+			<div class="wrap stadium-grid">
+				<div class="stadium-copy">
+					<span class="stadium-index">Expérience immersive · 01</span>
+					<h2 id="stadium-title">Au cœur du <span>stade.</span></h2>
+					<p>Survolez les tribunes, approchez-vous de la pelouse et retrouvez l’énergie des grandes soirées du football marocain.</p>
+					<div class="stadium-facts"><span>Casablanca</span><span>Tribunes en 3D</span><span>Vue interactive</span></div>
+					<div class="stadium-controls" aria-label="Commandes de la scène 3D">
+						<button type="button" id="stadium-left" aria-label="Faire pivoter le stade vers la gauche">↶ <span>Tourner</span></button>
+						<button type="button" id="stadium-right" aria-label="Faire pivoter le stade vers la droite">↷ <span>Tourner</span></button>
+						<button type="button" id="stadium-motion" aria-pressed="false">Ⅱ <span>Pause</span></button>
+						<a class="scene-link" href="#collection" id="stadium-gallery">Explorer la collection <span aria-hidden="true">↗</span></a>
+					</div>
+					<p class="stadium-status" id="stadium-status" aria-live="polite">Scène 3D animée. Utilisez les commandes pour tourner le stade.</p>
+				</div>
+				<div class="stadium-view" id="stadium-view" role="img" aria-label="Illustration 3D interactive d’un stade de football marocain, vue en perspective">
+					<div class="stadium-art" id="stadium-art" style="--orbit:-24deg">
+						<svg viewBox="0 0 840 520" role="presentation" aria-hidden="true">
+							<defs>
+								<linearGradient id="stadium-shell" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b5d8e7"/><stop offset=".18" stop-color="#527e96"/><stop offset=".48" stop-color="#143f5d"/><stop offset="1" stop-color="#09233b"/></linearGradient>
+								<linearGradient id="stadium-seats" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e2bb70"/><stop offset=".14" stop-color="#a44d3e"/><stop offset=".42" stop-color="#862f35"/><stop offset=".75" stop-color="#15658a"/><stop offset="1" stop-color="#092b46"/></linearGradient>
+								<linearGradient id="stadium-rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eaf9ff"/><stop offset=".25" stop-color="#477b96"/><stop offset=".62" stop-color="#143550"/><stop offset="1" stop-color="#87cce1"/></linearGradient>
+								<linearGradient id="stadium-grass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#60bd77"/><stop offset="1" stop-color="#177143"/></linearGradient>
+								<radialGradient id="stadium-glow"><stop stop-color="#9df4ff" stop-opacity=".75"/><stop offset="1" stop-color="#6ce8ff" stop-opacity="0"/></radialGradient>
+								<pattern id="stadium-seats" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M0 7.5H12" stroke="#f4d893" stroke-opacity=".34" stroke-width="1"/><circle cx="2" cy="3" r="1" fill="#d6edf0" fill-opacity=".72"/><circle cx="6" cy="3" r="1" fill="#e2bb70" fill-opacity=".84"/><circle cx="10" cy="3" r="1" fill="#d6edf0" fill-opacity=".65"/></pattern>
+								<pattern id="stadium-grass-stripes" width="48" height="155" patternUnits="userSpaceOnUse"><rect width="24" height="155" fill="#ffffff" fill-opacity=".07"/></pattern>
+							</defs>
+							<ellipse cx="420" cy="274" rx="363" ry="207" fill="#020b17" opacity=".58"/>
+							<path d="M420 52C620 52 781 141 781 260S620 468 420 468 59 379 59 260 220 52 420 52ZM420 78C235 78 87 159 87 260s148 182 333 182 333-81 333-182S605 78 420 78Z" fill="url(#stadium-shell)" fill-rule="evenodd" stroke="url(#stadium-rim)" stroke-width="8"/>
+							<path d="M420 77C604 77 753 158 753 260S604 443 420 443 87 362 87 260 236 77 420 77ZM420 117C279 117 164 180 164 260s115 143 256 143 256-63 256-143S561 117 420 117Z" fill="url(#stadium-seats)" fill-rule="evenodd" stroke="#bce9fa" stroke-opacity=".45" stroke-width="2"/>
+							<path d="M420 81C599 81 744 160 744 260S599 439 420 439 96 360 96 260 241 81 420 81ZM420 119C281 119 168 182 168 260s113 141 252 141 252-63 252-141S559 119 420 119Z" fill="url(#stadium-seats)" fill-rule="evenodd" opacity=".62"/>
+							<path class="crowd-glow" d="M420 84C595 84 737 162 737 260S595 436 420 436 103 358 103 260 245 84 420 84ZM420 123C284 123 174 184 174 260s110 137 246 137 246-61 246-137S556 123 420 123Z" fill="url(#stadium-seats)" fill-rule="evenodd" opacity=".65"/>
+							<path d="M420 129C554 129 663 187 663 260S554 391 420 391 177 333 177 260 286 129 420 129ZM420 164C321 164 240 207 240 260s81 96 180 96 180-43 180-96-81-96-180-96Z" fill="url(#stadium-seats)" fill-rule="evenodd" stroke="#f0c77b" stroke-opacity=".56" stroke-width="2"/>
+							<path d="M420 135C548 135 652 191 652 260S548 385 420 385 188 329 188 260 292 135 420 135ZM420 166C323 166 245 208 245 260s78 94 175 94 175-42 175-94-78-94-175-94Z" fill="url(#stadium-seats)" fill-rule="evenodd" opacity=".72"/>
+							<path d="M420 133C550 133 656 190 656 260S550 387 420 387 184 330 184 260 290 133 420 133ZM420 168C324 168 247 209 247 260s77 92 173 92 173-41 173-92-77-92-173-92Z" fill="url(#stadium-seats)" fill-rule="evenodd" opacity=".45"/>
+							<path d="M420 161C516 161 594 205 594 260S516 359 420 359 246 315 246 260s78-99 174-99ZM420 185C350 185 293 218 293 260s57 75 127 75 127-33 127-75-57-75-127-75Z" fill="#102f49" fill-rule="evenodd" stroke="#d4eefa" stroke-opacity=".7" stroke-width="3"/>
+							<path d="M420 186C490 186 547 219 547 260S490 334 420 334 293 301 293 260s57-74 127-74Z" fill="url(#stadium-grass)" stroke="#d5efdc" stroke-width="3"/>
+							<path d="M420 186C490 186 547 219 547 260S490 334 420 334 293 301 293 260s57-74 127-74Z" fill="url(#stadium-grass-stripes)"/>
+							<path d="M420 186C490 186 547 219 547 260S490 334 420 334 293 301 293 260s57-74 127-74Z" fill="none" stroke="#f1f5d7" stroke-width="2"/>
+							<path d="M420 186V334M420 186C455 186 484 219 484 260s-29 74-64 74" fill="none" stroke="#f1f5d7" stroke-width="2"/>
+							<ellipse cx="420" cy="260" rx="22" ry="40" fill="none" stroke="#f1f5d7" stroke-width="2"/>
+							<circle cx="420" cy="260" r="3" fill="#fff"/>
+							<path d="M324 207h12v29h-12zM504 207h12v29h-12zM324 284h12v29h-12zM504 284h12v29h-12z" fill="#f1f5d7"/>
+							<path d="M321 213h5v17h-5zM514 213h5v17h-5zM321 290h5v17h-5zM514 290h5v17h-5z" fill="#c84335"/>
+							<g fill="#e4faff" opacity=".8"><circle cx="251" cy="173" r="3"/><circle cx="288" cy="150" r="3"/><circle cx="337" cy="138" r="3"/><circle cx="391" cy="131" r="3"/><circle cx="449" cy="132" r="3"/><circle cx="502" cy="141" r="3"/><circle cx="551" cy="158" r="3"/><circle cx="589" cy="185" r="3"/><circle cx="612" cy="220" r="3"/><circle cx="605" cy="298" r="3"/><circle cx="573" cy="340" r="3"/><circle cx="527" cy="367" r="3"/><circle cx="474" cy="383" r="3"/><circle cx="415" cy="389" r="3"/><circle cx="360" cy="382" r="3"/><circle cx="307" cy="365" r="3"/><circle cx="262" cy="338" r="3"/><circle cx="230" cy="304" r="3"/><circle cx="227" cy="223" r="3"/></g>
+							<g class="arena-light"><circle cx="139" cy="196" r="43" fill="url(#stadium-glow)"/><circle cx="139" cy="196" r="8" fill="#d7fbff"/><path d="M139 196v-58h12" fill="none" stroke="#a2e8f7" stroke-width="5"/></g>
+							<g class="arena-light"><circle cx="701" cy="195" r="43" fill="url(#stadium-glow)"/><circle cx="701" cy="195" r="8" fill="#d7fbff"/><path d="M701 195v-58h-12" fill="none" stroke="#a2e8f7" stroke-width="5"/></g>
+							<g class="arena-light"><circle cx="150" cy="338" r="43" fill="url(#stadium-glow)"/><circle cx="150" cy="338" r="8" fill="#d7fbff"/><path d="M150 338v-58h12" fill="none" stroke="#a2e8f7" stroke-width="5"/></g>
+							<g class="arena-light"><circle cx="690" cy="338" r="43" fill="url(#stadium-glow)"/><circle cx="690" cy="338" r="8" fill="#d7fbff"/><path d="M690 338v-58h-12" fill="none" stroke="#a2e8f7" stroke-width="5"/></g>
+						</svg>
+					</div>
+					<div class="scene-float scene-float--top"><span class="scene-float-icon" aria-hidden="true">✦</span><span><strong>La ferveur des tribunes</strong><small>Une passion, tout un pays</small></span></div>
+					<div class="scene-float scene-float--bottom"><span class="scene-float-icon" aria-hidden="true">⌖</span><span><strong>Mohammed-V</strong><small>Casablanca · depuis 1955</small></span></div>
+				</div>
+			</div>
+		</section>
+		<section class="intro" aria-labelledby="intro-title">
+			<div class="wrap intro-grid">
+				<div><span class="section-kicker">Une passion en héritage</span><h2 id="intro-title">Chaque époque écrit son chapitre.</h2></div>
+				<p class="intro-copy">Le football rassemble les quartiers, les villes et les générations. Cette collection met en lumière ses clubs, ses équipes victorieuses, ses grandes figures et les moments qui ont fait rayonner le Maroc.</p>
+			</div>
+		</section>
+		<section class="room" id="collection" aria-labelledby="room-title">
+			<div class="wrap">
+				<div class="room-topline"><span>Galerie 01 · Les archives du jeu</span><span>Rabat · Casablanca · Le monde</span></div>
+				<div class="room-heading">
+					<div><span class="section-kicker">Choisissez une collection</span><h2 id="room-title">Parcourir les vitrines</h2></div>
+					<p id="collection-description">Des blasons qui font vibrer les tribunes : découvrez les clubs et sélections qui portent les couleurs du football marocain.</p>
+				</div>
+				<div class="tag-list" role="tablist" aria-label="Collections du musée">
+					<button class="tag" id="tab-equipes" type="button" role="tab" aria-selected="true" aria-controls="exhibit-wall" tabindex="0" data-category="equipes"><span class="tag-index">01</span> Équipes</button>
+					<button class="tag" id="tab-champions" type="button" role="tab" aria-selected="false" aria-controls="exhibit-wall" tabindex="-1" data-category="champions"><span class="tag-index">02</span> Champions</button>
+					<button class="tag" id="tab-celebres" type="button" role="tab" aria-selected="false" aria-controls="exhibit-wall" tabindex="-1" data-category="celebres"><span class="tag-index">03</span> Figures célèbres</button>
+					<button class="tag" id="tab-trophees" type="button" role="tab" aria-selected="false" aria-controls="exhibit-wall" tabindex="-1" data-category="trophees"><span class="tag-index">04</span> Trophées</button>
+					<button class="tag" id="tab-stades" type="button" role="tab" aria-selected="false" aria-controls="exhibit-wall" tabindex="-1" data-category="stades"><span class="tag-index">05</span> Stades</button>
+				</div>
+				<div class="exhibit-wall" id="exhibit-wall" role="tabpanel" aria-labelledby="tab-equipes"></div>
+				<p class="live-status" id="collection-status" aria-live="polite"></p>
+			</div>
+		</section>
+		<section class="timeline" aria-labelledby="timeline-title">
+			<div class="wrap">
+				<div class="timeline-head"><span class="section-kicker">Repères de mémoire</span><h2 id="timeline-title">Des dates qui restent en tribune.</h2><p>Quelques jalons d’une histoire collective, du premier rendez-vous mondial aux plus grands exploits récents.</p></div>
+				<div class="timeline-globe" role="group" aria-label="Dates clés de l’histoire du football marocain sur un globe">
+					<svg class="globe-route" viewBox="0 0 100 100" aria-hidden="true"><path d="M22 32 C30 17 39 15 50 20 S68 24 74 35 C70 47 48 52 34 62 S47 73 65 75 C58 82 45 85 32 83"/></svg>
+					<time class="globe-date globe-date--1956" datetime="1956">1956</time>
+					<time class="globe-date globe-date--1970" datetime="1970">1970</time>
+					<time class="globe-date globe-date--1976" datetime="1976">1976</time>
+					<time class="globe-date globe-date--1986" datetime="1986">1986</time>
+					<time class="globe-date globe-date--2022" datetime="2022">2022</time>
+					<time class="globe-date globe-date--2025" datetime="2025">2025</time>
+				</div>
+				<div class="timeline-grid">
+					<article class="moment"><h3>La fédération voit le jour</h3><p>La Fédération royale marocaine de football est fondée après l’indépendance.</p></article>
+					<article class="moment"><h3>Premier Mondial</h3><p>Le Maroc devient la première nation africaine à se qualifier pour une Coupe du monde depuis 1934.</p></article>
+					<article class="moment"><h3>Le continent est conquis</h3><p>Les Lions de l’Atlas remportent la Coupe d’Afrique des nations en Éthiopie.</p></article>
+					<article class="moment"><h3>Une première africaine</h3><p>Le Maroc atteint les huitièmes de finale, première équipe africaine à franchir la phase de groupes.</p></article>
+					<article class="moment"><h3>Le dernier carré</h3><p>Au Qatar, le Maroc devient la première nation africaine à atteindre les demi-finales du Mondial.</p></article>
+					<article class="moment"><h3>Champions du monde U20</h3><p>Au Chili, les Lionceaux de l’Atlas remportent leur première Coupe du monde U20 après une finale gagnée contre l’Argentine.</p></article>
+				</div>
+			</div>
+		</section>
+		<section class="closing">
+			<div class="wrap closing-inner"><div><span class="section-kicker">Un jeu, un peuple</span><h2>La prochaine page s’écrit ensemble.</h2></div><p>Des terrains de quartier aux grandes scènes internationales, le football marocain continue de transmettre sa passion et de faire rêver les nouvelles générations.</p></div>
+		</section>
+	</main>
+	<footer><div class="wrap footer-inner"><div class="footer-brand">MAROC <span>2030</span> · Musée du football marocain</div><a href="index.html#accueil">Retour à Maroc 2030</a></div></footer>
+	<script>
+		"use strict";
+		const collections = {
+			equipes: {
+				label: "Équipes",
+				description: "Des blasons qui font vibrer les tribunes : découvrez les clubs et sélections qui portent les couleurs du football marocain.",
+				items: [
+					{title:"Lions de l’Atlas",type:"Sélection nationale",date:"Depuis 1957",image:"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Moroccan_national_team_warming_up_against_Paraguay.jpg/960px-Moroccan_national_team_warming_up_against_Paraguay.jpg",alt:"L’équipe du Maroc s’échauffe avant un match contre le Paraguay en 2026",text:"La sélection nationale rassemble les talents du pays. En 2022, elle a signé un parcours historique jusqu’aux demi-finales de la Coupe du monde.",credit:{artist:"Abdelali Bentarki / Ali Graphy Pic",source:"https://commons.wikimedia.org/wiki/File:Moroccan_national_team_warming_up_against_Paraguay.jpg",license:"CC BY 4.0",licenseUrl:"https://creativecommons.org/licenses/by/4.0/"}},
+					{title:"Wydad Athletic Club",type:"Club · Casablanca",date:"Fondé en 1937",image:"https://upload.wikimedia.org/wikipedia/commons/8/86/Logo-wac-v2.png",imageFit:"contain",alt:"Blason du Wydad Athletic Club de Casablanca",text:"Club majeur du football marocain, le Wydad a remporté plusieurs titres nationaux et la Ligue des champions de la CAF, notamment en 2017 et 2022.",credit:{artist:"Logo WAC · auteur non indiqué",source:"https://commons.wikimedia.org/wiki/File:Logo-wac-v2.png",sourceLabel:"Wikimedia Commons",license:"CC BY-SA 4.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/"}},
+					{title:"Raja Club Athletic",type:"Club · Casablanca",date:"Fondé en 1949",image:"https://upload.wikimedia.org/wikipedia/en/b/bd/Raja_CA_logo.png",imageFit:"contain",alt:"Blason du Raja Club Athletic de Casablanca",text:"Le Raja a remporté le championnat marocain 2023–2024 sans défaite. Le club compte aussi trois titres en Ligue des champions de la CAF et une finale mondiale en 2013.",credit:{artist:"Raja Club Athletic",source:"https://en.wikipedia.org/wiki/File:Raja_CA_logo.png",sourceLabel:"Wikipédia",license:"Logo de club · droits réservés"}},
+					{title:"AS FAR",type:"Club · Rabat",date:"Fondé en 1958",image:"https://upload.wikimedia.org/wikipedia/commons/c/c5/AS_FAR_logo.png",imageFit:"contain",alt:"Blason de l’Association sportive des Forces armées royales",text:"Club historique de Rabat, l’AS FAR s’est illustrée sur les scènes nationale et continentale.",credit:{artist:"AS FAR",source:"https://commons.wikimedia.org/wiki/File:AS_FAR_logo.png",sourceLabel:"Wikimedia Commons",license:"Domaine public au Maroc",licenseUrl:"https://commons.wikimedia.org/wiki/File:AS_FAR_logo.png"}}
+				]
+			},
+			champions: {
+				label: "Champions",
+				description: "Des équipes au sommet : retrouvez les générations qui ont transformé leur talent collectif en titres mémorables.",
+				items: [
+					{title:"Les Lions de 1976",type:"Champions d’Afrique",date:"CAN · 1976",image:"https://upload.wikimedia.org/wikipedia/commons/3/3a/Ahmed_Faras%2C_Le360_-_Jun_10%2C_2019.jpg",alt:"Ahmed Faras, capitaine du Maroc vainqueur de la CAN 1976",text:"En Éthiopie, le Maroc décroche son premier titre en Coupe d’Afrique des nations. Une génération de référence emmenée par Ahmed Faras.",credit:{artist:"Le360",source:"https://commons.wikimedia.org/wiki/File:Ahmed_Faras,_Le360_-_Jun_10,_2019.jpg",sourceLabel:"Wikimedia Commons",license:"CC BY 3.0",licenseUrl:"https://creativecommons.org/licenses/by/3.0/"}},
+					{title:"Les Lionceaux U20",type:"Champions du monde",date:"FIFA · 2025",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Yassir_Zabiri_%28cropped%29.jpg/960px-Yassir_Zabiri_%28cropped%29.jpg",objectPosition:"center 18%",alt:"Yassir Zabiri, attaquant des Lionceaux U20 champions du monde 2025",text:"Le Maroc remporte la Coupe du monde U20 au Chili, premier titre mondial FIFA d’une sélection marocaine, après une finale victorieuse face à l’Argentine.",credit:{artist:"Abdelali Bentarki",source:"https://commons.wikimedia.org/wiki/File:Yassir_Zabiri_(cropped).jpg",sourceLabel:"Wikimedia Commons",license:"CC BY 4.0",licenseUrl:"https://creativecommons.org/licenses/by/4.0/"}},
+					{title:"Les Lionceaux U23",type:"Champions d’Afrique",date:"CAN U23 · 2023",image:"https://upload.wikimedia.org/wikipedia/commons/6/65/Oussama_Targhalline_and_Oussama_El_Azzouzi_at_the_Olympic_Games_2024_%28cropped%29.jpg",objectPosition:"center 18%",alt:"Oussama Targhalline et Oussama El Azzouzi avec la sélection olympique marocaine en 2024",text:"À domicile, le Maroc remporte la Coupe d’Afrique des nations U23 en 2023. L’équipe décroche ensuite le bronze olympique à Paris.",credit:{artist:"Abdelali Bentarki · recadrage A. Nawfel",source:"https://commons.wikimedia.org/wiki/File:Oussama_Targhalline_and_Oussama_El_Azzouzi_at_the_Olympic_Games_2024_(cropped).jpg",sourceLabel:"Wikimedia Commons",license:"CC BY 4.0",licenseUrl:"https://creativecommons.org/licenses/by/4.0/"}},
+					{title:"Les Lions du futsal",type:"Champions d’Afrique",date:"CAN · 2016, 2020, 2024",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Soufiane_El_Mesrar.jpg/960px-Soufiane_El_Mesrar.jpg",alt:"Soufiane El Mesrar, capitaine du Maroc et champion d’Afrique de futsal",text:"La sélection marocaine de futsal s’impose comme une force continentale avec trois titres de Coupe d’Afrique des nations.",credit:{artist:"Abdelali Bentarki",source:"https://commons.wikimedia.org/wiki/File:Soufiane_El_Mesrar.jpg",sourceLabel:"Wikimedia Commons",license:"CC BY-SA 4.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/"}}
+				]
+			},
+			celebres: {
+				label: "Figures célèbres",
+				description: "Découvrez quatre visages connus des Lions de l’Atlas, des cadres de la sélection aux talents de la nouvelle génération.",
+				items: [
+					{title:"Achraf Hakimi",type:"Lions de l’Atlas · Défenseur",date:"Génération 2022",image:"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Achraf_Hakimi_2024.jpg/960px-Achraf_Hakimi_2024.jpg",alt:"Achraf Hakimi après le match Maroc–Égypte aux Jeux olympiques de Paris 2024",text:"Latéral de la sélection marocaine, il contribue au parcours historique du Maroc jusqu’aux demi-finales de la Coupe du monde 2022.",credit:{artist:"MFonzatti",source:"https://commons.wikimedia.org/wiki/File:Achraf_Hakimi_2024.jpg",license:"CC BY-SA 4.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/"}},
+					{title:"Hakim Ziyech",type:"Lions de l’Atlas · Milieu offensif",date:"Génération 2018–2022",image:"https://upload.wikimedia.org/wikipedia/commons/e/e1/Hakim_Ziyech_2021.jpg",objectPosition:"center 20%",alt:"Hakim Ziyech sous le maillot de Chelsea lors d’un match de Ligue des champions en 2021",text:"Créateur de jeu de la sélection marocaine, il a marqué plusieurs campagnes internationales et compte parmi les joueurs marocains les plus connus de sa génération.",credit:{artist:"Кирилл Венедиктов (Kirill Venediktov)",source:"https://commons.wikimedia.org/wiki/File:Hakim_Ziyech_2021.jpg",license:"CC BY-SA 3.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0/"}},
+					{title:"Medhi Benatia",type:"Lions de l’Atlas · Défenseur",date:"Capitaine · 2012–2019",image:"https://upload.wikimedia.org/wikipedia/commons/5/5a/Icc-16_43826041182_o_%2850121710307%29_-_Medhi_Benatia_%28cropped%29.jpg",objectPosition:"center 20%",alt:"Medhi Benatia pendant un match de football avec la Juventus",text:"Ancien capitaine des Lions de l’Atlas, ce défenseur central a marqué la sélection par son leadership et une carrière dans plusieurs grands clubs européens.",credit:{artist:"All-Pro Reels / Danyele",source:"https://commons.wikimedia.org/wiki/File:Icc-16_43826041182_o_(50121710307)_-_Medhi_Benatia_(cropped).jpg",license:"CC BY-SA 2.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/2.0/"}},
+					{title:"Neil El Aynaoui",type:"Lions de l’Atlas · Milieu",date:"Nouvelle génération",image:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Neil_El_Aynaoui_Neil_El_Aynaoui_Morocco_v_Norway_7_June_2026-105.jpg/960px-Neil_El_Aynaoui_Neil_El_Aynaoui_Morocco_v_Norway_7_June_2026-105.jpg",objectPosition:"center 20%",alt:"Neil El Aynaoui avec le Maroc pendant le match contre la Norvège en 2026",text:"Milieu de terrain de la nouvelle génération, il représente l’émergence de nouveaux visages chez les Lions de l’Atlas.",credit:{artist:"Bryan Berlin / WikiPortraits",source:"https://commons.wikimedia.org/wiki/File:Neil_El_Aynaoui_Neil_El_Aynaoui_Morocco_v_Norway_7_June_2026-105.jpg",license:"CC BY-SA 4.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/"}}
+				]
+			},
+			trophees: {
+				label: "Trophées",
+				description: "Des coupes continentales aux titres mondiaux des jeunes, chaque trophée raconte une victoire collective et une page d’histoire.",
+				items: [
+					{title:"Coupe d’Afrique des nations",type:"Sélection A · Éthiopie",date:"1976",image:"https://upload.wikimedia.org/wikipedia/commons/9/9a/Coppa_Africa.svg",imageFit:"contain",alt:"Illustration du trophée de la Coupe d’Afrique des nations",text:"Le Maroc inscrit son nom au palmarès de la CAN après une phase finale disputée sous la forme d’un mini-championnat.",credit:{artist:"Luigi Chiesa",source:"https://commons.wikimedia.org/wiki/File:Coppa_Africa.svg",sourceLabel:"Wikimedia Commons",license:"CC BY-SA 3.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0/"}},
+					{title:"Coupe du monde U20",type:"Sélection U20 · Chili",date:"2025",image:"https://live.staticflickr.com/5347/17039495514_b3342c3479_b.jpg",imageFit:"contain",alt:"Trophée de la Coupe du monde U20 de la FIFA",text:"Premier titre mondial FIFA remporté par une sélection marocaine, après une victoire 2–0 en finale contre l’Argentine.",credit:{artist:"Christchurch City Libraries",source:"https://www.flickr.com/photos/29328098@N06/17039495514",sourceLabel:"Flickr",license:"CC BY-NC-SA 2.0",licenseUrl:"https://creativecommons.org/licenses/by-nc-sa/2.0/"}},
+					{title:"Ligue des champions de la CAF",type:"Wydad · Raja · AS FAR",date:"1985–2022",image:"https://upload.wikimedia.org/wikipedia/commons/6/6b/CAF_Champions_League_Trophy.svg",imageFit:"contain",alt:"Illustration du trophée de la Ligue des champions de la CAF",text:"Les clubs marocains ont remporté à plusieurs reprises la plus grande compétition africaine de clubs, avec des succès répartis sur plusieurs générations.",credit:{artist:"Mess",source:"https://commons.wikimedia.org/wiki/File:CAF_Champions_League_Trophy.svg",sourceLabel:"Wikimedia Commons",license:"CC BY-SA 3.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0/"}},
+					{title:"Championnat d’Afrique des nations",type:"Sélection A’ · Maroc",date:"2018 · 2020 · 2024",image:"https://live.staticflickr.com/5761/23044387785_fe073c51b7_b.jpg",imageFit:"contain",alt:"Le trophée du CHAN 2016 présenté à Kigali",text:"Le Maroc a remporté trois éditions du CHAN, compétition continentale réservée aux joueurs évoluant dans les championnats nationaux.",credit:{artist:"Paul Kagame",source:"https://www.flickr.com/photos/40560447@N08/23044387785",sourceLabel:"Flickr",license:"CC BY-NC-ND 2.0",licenseUrl:"https://creativecommons.org/licenses/by-nc-nd/2.0/"}}
+				]
+			},
+			stades: {
+				label: "Stades",
+				description: "Des grandes tribunes de Casablanca aux enceintes de Rabat, Tanger, Agadir et Fès : découvrez les stades qui accueillent les grandes soirées du football marocain.",
+				items: [
+					{title:"Stade Mohammed-V",type:"Stade · Casablanca",date:"Inauguré en 1955",image:"stade-mohammed-v.png",alt:"Vue aérienne du stade Mohammed-V de Casablanca, avec sa piste bleue et sa pelouse",text:"Enceinte emblématique de Casablanca, il accueille les rencontres du Wydad et du Raja et figure parmi les stades historiques du pays."},
+					{title:"Stade Ibn-Batouta",type:"Stade · Tanger",date:"Inauguré en 2011",image:"stade-ibn-batouta.png",alt:"Le stade Ibn-Batouta de Tanger illuminé pendant la nuit",text:"Aussi appelé Grand Stade de Tanger, il est devenu l’une des grandes scènes du football national et international au nord du Maroc."},
+					{title:"Complexe Moulay-Abdellah",type:"Stade · Rabat",date:"Inauguré en 2025",image:"stade-moulay-abdellah.png",alt:"Le complexe Moulay-Abdellah de Rabat illuminé aux couleurs du Maroc la nuit",text:"Situé à Rabat, le complexe accueille les grands rendez-vous de la sélection nationale et les compétitions continentales."},
+					{title:"Complexe sportif de Fès",type:"Stade · Fès",date:"Fès · Maroc",image:"stade-de-fes.png",alt:"Le stade de Fès avec sa toiture blanche et ses tribunes visibles",text:"Le Complexe sportif de Fès accueille les rencontres de football de la ville et les grands rendez-vous sportifs de la région."}
+				]
+			}
+		};
+		const tabs=[...document.querySelectorAll('[role="tab"]')];
+		const wall=document.querySelector('#exhibit-wall');
+		const description=document.querySelector('#collection-description');
+		const status=document.querySelector('#collection-status');
+
+		function renderCollection(category){
+			const collection=collections[category];
+			if(!collection) throw new Error(`Collection inconnue : ${category}`);
+			wall.replaceChildren();
+			collection.items.forEach((item,index)=>{
+				const card=document.createElement('article');
+				card.className='exhibit';
+				const photo=document.createElement('div');
+				photo.className='exhibit-photo';
+				if(item.imageFit==='contain') photo.classList.add('exhibit-photo--contained');
+				const image=document.createElement('img');
+				image.src=item.image;
+				image.alt=item.alt;
+				image.loading='lazy';
+				if(item.objectPosition) image.style.objectPosition=item.objectPosition;
+				photo.appendChild(image);
+				const number=document.createElement('span');
+				number.className='exhibit-number';
+				number.textContent=`VITRINE ${String(index+1).padStart(2,'0')}`;
+				photo.appendChild(number);
+				const date=document.createElement('span');
+				date.className='exhibit-date';
+				date.textContent=item.date;
+				photo.appendChild(date);
+				const copy=document.createElement('div');
+				copy.className='exhibit-copy';
+				const type=document.createElement('span');
+				type.className='exhibit-type';
+				type.textContent=item.type;
+				const title=document.createElement('h3');
+				title.textContent=item.title;
+				const text=document.createElement('p');
+				text.textContent=item.text;
+				copy.append(type,title,text);
+				if(item.credit){
+					const credit=document.createElement('p');
+					credit.className='exhibit-credit';
+					credit.append('Visuel : ');
+					const source=document.createElement('a');
+					source.href=item.credit.source;
+					source.target='_blank';
+					source.rel='noopener noreferrer';
+					source.textContent=`${item.credit.artist} · ${item.credit.sourceLabel || 'Wikimedia Commons'}`;
+					credit.append(source);
+					if(item.credit.license){
+						credit.append(document.createTextNode(' · '));
+						if(item.credit.licenseUrl){
+							const license=document.createElement('a');
+							license.href=item.credit.licenseUrl;
+							license.target='_blank';
+							license.rel='noopener noreferrer';
+							license.textContent=item.credit.license;
+							credit.append(license);
+						}else{
+							credit.append(document.createTextNode(item.credit.license));
+						}
+					}
+					copy.appendChild(credit);
+				}
+				card.append(photo,copy);
+				wall.appendChild(card);
+			});
+			description.textContent=collection.description;
+			wall.setAttribute('aria-labelledby',`tab-${category}`);
+			status.textContent=`Collection ${collection.label} : ${collection.items.length} vitrines affichées.`;
+		}
+
+		function selectTab(tab,moveFocus){
+			tabs.forEach(item=>{
+				const selected=item===tab;
+				item.setAttribute('aria-selected',String(selected));
+				item.tabIndex=selected?0:-1;
+			});
+			renderCollection(tab.dataset.category);
+			if(moveFocus) tab.focus();
+		}
+		tabs.forEach((tab,index)=>{
+			tab.addEventListener('click',()=>selectTab(tab,false));
+			tab.addEventListener('keydown',event=>{
+				let nextIndex=index;
+				if(event.key==='ArrowRight') nextIndex=(index+1)%tabs.length;
+				else if(event.key==='ArrowLeft') nextIndex=(index-1+tabs.length)%tabs.length;
+				else if(event.key==='Home') nextIndex=0;
+				else if(event.key==='End') nextIndex=tabs.length-1;
+				else return;
+				event.preventDefault();
+				selectTab(tabs[nextIndex],true);
+			});
+		});
+		renderCollection('equipes');
+
+		const stadiumScene=document.querySelector('.stadium-experience');
+		const stadiumArt=document.querySelector('#stadium-art');
+		const stadiumStatus=document.querySelector('#stadium-status');
+		const stadiumMotionButton=document.querySelector('#stadium-motion');
+		let stadiumOrbit=-24;
+		document.querySelector('#stadium-left').addEventListener('click',()=>{
+			stadiumOrbit=(stadiumOrbit-18+360)%360;
+			stadiumArt.style.setProperty('--orbit',`${stadiumOrbit}deg`);
+			stadiumStatus.textContent='Vue du stade tournée vers la gauche.';
+		});
+		document.querySelector('#stadium-right').addEventListener('click',()=>{
+			stadiumOrbit=(stadiumOrbit+18)%360;
+			stadiumArt.style.setProperty('--orbit',`${stadiumOrbit}deg`);
+			stadiumStatus.textContent='Vue du stade tournée vers la droite.';
+		});
+		stadiumMotionButton.addEventListener('click',()=>{
+			const paused=stadiumScene.classList.toggle('scene-stopped');
+			stadiumMotionButton.setAttribute('aria-pressed',String(paused));
+			stadiumMotionButton.innerHTML=paused?'▶ <span>Reprendre</span>':'Ⅱ <span>Pause</span>';
+			stadiumStatus.textContent=paused?'Animation du stade en pause.':'Animation du stade reprise.';
+		});
+
+		const root=document.documentElement;
+		const body=document.body;
+		const menuButton=document.querySelector('.menu-btn');
+		const navigation=document.querySelector('#main-nav');
+		const displayStatus=document.querySelector('#display-status');
+		const contrastButton=document.querySelector('#contrast-toggle');
+		const motionButton=document.querySelector('#motion-toggle');
+		let textScale=1;
+		document.querySelector('#text-smaller').addEventListener('click',()=>{
+			textScale=Math.max(.85,Math.round((textScale-.1)*100)/100);
+			root.style.setProperty('--scale',textScale);
+			displayStatus.textContent=`Taille du texte : ${Math.round(textScale*100)} %`;
+		});
+		document.querySelector('#text-larger').addEventListener('click',()=>{
+			textScale=Math.min(1.3,Math.round((textScale+.1)*100)/100);
+			root.style.setProperty('--scale',textScale);
+			displayStatus.textContent=`Taille du texte : ${Math.round(textScale*100)} %`;
+		});
+		contrastButton.addEventListener('click',()=>{
+			const enabled=body.classList.toggle('high-contrast');
+			contrastButton.setAttribute('aria-pressed',String(enabled));
+			displayStatus.textContent=enabled?'Contraste élevé activé':'Contraste élevé désactivé';
+		});
+		motionButton.addEventListener('click',()=>{
+			const enabled=body.classList.toggle('reduce-motion');
+			motionButton.setAttribute('aria-pressed',String(enabled));
+			displayStatus.textContent=enabled?'Animations réduites':'Animations normales';
+		});
+		document.querySelector('#reset-display').addEventListener('click',()=>{
+			textScale=1;
+			root.style.setProperty('--scale',1);
+			body.classList.remove('high-contrast','reduce-motion');
+			contrastButton.setAttribute('aria-pressed','false');
+			motionButton.setAttribute('aria-pressed','false');
+			displayStatus.textContent='Affichage réinitialisé';
+		});
+		menuButton.addEventListener('click',()=>{
+			const open=navigation.classList.toggle('open');
+			menuButton.setAttribute('aria-expanded',String(open));
+			menuButton.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');
+		});
+		navigation.addEventListener('click',event=>{
+			if(event.target.closest('a')){
+				navigation.classList.remove('open');
+				menuButton.setAttribute('aria-expanded','false');
+				menuButton.setAttribute('aria-label','Ouvrir le menu');
+			}
+		});
+	</script>
+	<script src="assistant-site-data.js"></script>
+	<script src="assistant-site-about-data.js"></script>
+	<script src="assistant-site.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#123c35">
+	<meta name="description" content="Explorez la musique, la danse, le cinéma, les vêtements et les traditions populaires du Maroc.">
+	<title>Arts du Maroc — Musique, danse et traditions</title>
+	<link rel="stylesheet" href="assistant-site.css">
+	<style>
+		:root{--green:#123c35;--green-light:#1d6251;--red:#c84335;--gold:#e5b968;--cream:#f7f3e9;--ink:#172a27;--muted:#66736d;--shadow:0 18px 48px #163c3020;--scale:1}
+		*{box-sizing:border-box}
+		html{font-size:calc(100% * var(--scale));scroll-behavior:smooth;scroll-padding-top:82px}
+		body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+		a{color:inherit;text-decoration:none}
+		button{font:inherit}
+		:focus-visible{outline:3px solid #d34736;outline-offset:3px}
+		.skip-link{position:absolute;left:12px;top:-60px;z-index:20;padding:10px 15px;background:white;color:var(--green);font-weight:800}
+		.skip-link:focus{top:12px}
+		.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+		header{position:sticky;top:0;z-index:10;background:#f7f3e9ed;backdrop-filter:blur(14px);border-bottom:1px solid #163c3012}
+		.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+		.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.04em;font-size:1.08rem}
+		.brand-mark{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:var(--gold);font-size:1.18rem}
+		.brand span:last-child{color:var(--red)}
+		nav{display:flex;align-items:center;gap:20px;font-size:.89rem;font-weight:650}
+		nav a:hover,nav a:focus-visible{color:var(--red)}
+		.nav-cta{padding:10px 16px;border:1px solid #123c3540;border-radius:99px}
+		.menu-btn{display:none;border:0;background:transparent;color:var(--green);font-size:1.6rem;cursor:pointer}
+		.access-tools{border-bottom:1px solid #163c3012;background:#e9e2d2}
+		.tools-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+		.tools-label{font-weight:800;font-size:.78rem;color:var(--green)}
+		.tool-buttons{display:flex;flex-wrap:wrap;gap:7px}
+		.tool-buttons button{border:1px solid #123c3560;background:#fff;color:var(--ink);border-radius:4px;padding:7px 10px;font:inherit;font-weight:700;font-size:.78rem;cursor:pointer}
+		.tool-buttons button:hover,.tool-buttons button[aria-pressed="true"]{background:var(--green);color:white;border-color:var(--green)}
+		.tool-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+		.hero{position:relative;overflow:hidden;background:var(--green);color:white;min-height:620px;display:flex;align-items:center}
+		.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b2825f2 0%,#0b2825c9 48%,#0b282550 100%),url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=2000&q=85') center 43%/cover}
+		.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff20;border-radius:50%;right:7%;top:13%;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff06}
+		.hero-content{position:relative;z-index:1;max-width:730px;padding:90px 0}
+		.kicker{display:flex;gap:11px;align-items:center;margin:0 0 12px;color:var(--gold);font-size:.73rem;font-weight:800;text-transform:uppercase;letter-spacing:.16em}
+		.kicker:before{content:"";width:28px;height:2px;background:var(--gold)}
+		h1,h2,h3,p{margin-top:0}
+		h1{max-width:760px;margin:23px 0;font-size:clamp(3rem,7vw,6.6rem);line-height:.98;letter-spacing:-.065em}
+		.hero p:last-child{max-width:560px;margin:0 0 30px;font-size:1.12rem;color:#e4e9e5}
+		.intro{padding:85px 0 78px}
+		.intro-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:center}
+		.section-kicker{color:var(--red);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.72rem}
+		.intro h2,.section-heading h2{font-size:clamp(2rem,4vw,3.55rem);line-height:1.07;letter-spacing:-.05em;margin:12px 0 18px}
+		.intro-copy{font-size:1.05rem;color:var(--muted);max-width:620px;margin:0}
+		.topic-section{padding:85px 0}
+		.section-heading{max-width:690px;margin-bottom:38px}
+		.section-heading h2{margin-bottom:12px}
+		.section-heading p{color:var(--muted);margin:0}
+		.topic-list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+		.topic{background:white;border-radius:5px;overflow:hidden;box-shadow:var(--shadow);transition:transform .25s;border-top:3px solid var(--green)}
+		.topic:hover{transform:translateY(-5px)}
+		.topic:nth-child(3n+2){border-top-color:var(--red)}
+		.topic:nth-child(3n){border-top-color:var(--gold)}
+		.topic img{display:block;width:100%;height:220px;object-fit:cover}
+		.topic-copy{padding:23px 22px 25px}
+		.topic-number{color:var(--red);font-size:.72rem;font-weight:800;letter-spacing:.1em}
+		.topic h3{margin:7px 0 9px;font-size:1.22rem;letter-spacing:-.03em}
+		.topic p{margin:0;color:var(--muted);font-size:.9rem}
+		.topic .note{margin-top:13px;padding-top:11px;border-top:1px solid #123c3520;font-size:.82rem}
+		.closing{background:#123c35;color:white;padding:82px 0}
+		.closing-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+		.closing h2{font-size:clamp(2.1rem,4vw,3.4rem);line-height:1.04;letter-spacing:-.055em;margin:13px 0 18px}
+		.closing p{margin:0;color:#c3d0c8}
+		.back-link{display:inline-block;margin-top:18px;color:var(--gold);font-weight:700;text-underline-offset:4px}
+		footer{background:#0d2f2a;color:#c6d3cc;padding:26px 0;font-size:.8rem}
+		.footer-inner{display:flex;justify-content:space-between;gap:15px;align-items:center}
+		.footer-brand{font-weight:850;color:white}
+		.footer-brand span{color:var(--gold)}
+		.high-contrast{--cream:#000;--ink:#fff;--muted:#fff;--green:#000;--red:#ff5548;--gold:#ffec00;background:#000;color:#fff}
+		.high-contrast header,.high-contrast .access-tools,.high-contrast .topic{background:#000;color:#fff;border-color:#ffec00}
+		.high-contrast nav a,.high-contrast .brand,.high-contrast .intro h2,.high-contrast .section-heading h2,.high-contrast .topic h3,.high-contrast footer{color:#ffec00}
+		.high-contrast .tool-buttons button{background:#000;color:#fff;border-color:#ffec00}
+		.high-contrast .tool-buttons button[aria-pressed="true"]{background:#ffec00;color:#000}
+		.high-contrast .hero{background-image:linear-gradient(90deg,#000 0%,#000e 60%,#0009 100%),url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=2000&q=85')}
+		.high-contrast .closing{background:#000;border-block:2px solid #ffec00}
+		.reduce-motion,.reduce-motion *,.reduce-motion *::before,.reduce-motion *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+		@media(max-width:800px){nav{gap:16px}.intro-grid,.closing-inner{grid-template-columns:1fr;gap:30px}.topic-list{grid-template-columns:repeat(2,1fr)}.hero{min-height:570px}.hero:after{right:-220px}}
+		@media(max-width:600px){.wrap{width:min(100% - 32px,1160px)}.nav{height:66px}.menu-btn{display:block}nav{display:none;position:absolute;top:66px;left:0;right:0;padding:16px;background:var(--cream);border-bottom:1px solid #163c3012;flex-direction:column;align-items:stretch;gap:4px}nav.open{display:flex}nav a{padding:10px 12px}.nav-cta{text-align:center}.tools-inner{align-items:flex-start;flex-direction:column}.hero{min-height:570px}.hero-content{padding:72px 0}.hero p:last-child{font-size:1rem}.intro,.topic-section{padding:62px 0}.topic-list{grid-template-columns:1fr}.topic img{height:230px}.closing{padding:62px 0}.footer-inner{align-items:flex-start;flex-direction:column}}
+		@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+	</style>
+</head>
+<body>
+	<a class="skip-link" href="#contenu">Aller au contenu principal</a>
+	<header class="site-header">
+		<div class="wrap nav">
+			<a class="brand" href="index.html#accueil" aria-label="Maroc 2030, retour à l’accueil"><span class="brand-mark">✳</span><span>MAROC <span>2030</span></span></a>
+			<button class="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+			<nav id="main-nav" aria-label="Navigation principale">
+				<a href="index.html#histoire">Histoire</a><a href="index.html#patrimoine">Patrimoine</a><a href="musique-marocaine.html">Musique</a><a href="ecriture-arabe-amazighe.html">Écritures</a><a href="proverbes-marocains.html">Proverbes</a><a href="#musique">Arts du Maroc</a><a href="index.html#vision">Horizon 2030</a><a href="a-propos.html" class="nav-cta">À propos</a>
+			</nav>
+		</div>
+	</header>
+	<aside class="access-tools" aria-label="Options d’accessibilité">
+		<div class="wrap tools-inner">
+			<span class="tools-label">Affichage</span>
+			<div class="tool-buttons">
+				<button type="button" id="text-smaller" aria-label="Réduire la taille du texte">A− Texte</button>
+				<button type="button" id="text-larger" aria-label="Agrandir la taille du texte">A+ Texte</button>
+				<button type="button" id="contrast-toggle" aria-pressed="false">Contraste élevé</button>
+				<button type="button" id="motion-toggle" aria-pressed="false">Réduire les animations</button>
+				<button type="button" id="reset-display">Réinitialiser</button>
+			</div>
+			<span class="tool-status" id="display-status" aria-live="polite"></span>
+		</div>
+	</aside>
+	<main id="contenu">
+		<section class="hero" aria-labelledby="page-title">
+			<div class="wrap hero-content">
+				<p class="kicker">Arts, gestes et mémoire</p>
+				<h1 id="page-title">Les arts du Maroc</h1>
+				<p>Des rythmes amazighs aux salles de cinéma, des habits de fête aux danses collectives : une culture plurielle qui se transmet, se transforme et se partage.</p>
+			</div>
+		</section>
+		<section class="intro" aria-labelledby="intro-title">
+			<div class="wrap intro-grid">
+				<div><span class="section-kicker">Un patrimoine vivant</span><h2 id="intro-title">Une mosaïque de voix et de formes</h2></div>
+				<p class="intro-copy">Les pratiques artistiques marocaines varient selon les régions, les langues et les communautés. Elles portent des histoires locales, des rencontres anciennes et des créations nouvelles. Les traditions ne sont pas figées : elles continuent d’évoluer avec celles et ceux qui les font vivre.</p>
+			</div>
+		</section>
+		<section class="topic-section" aria-labelledby="topics-title">
+			<div class="wrap">
+				<div class="section-heading"><div><span class="section-kicker">Cinq portes d’entrée</span><h2 id="topics-title">À découvrir</h2></div><p>Choisissez un thème dans le menu pour aller directement à sa section.</p></div>
+				<div class="topic-list">
+					<article class="topic" id="musique">
+						<img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80" alt="Artiste sur scène devant un public" loading="lazy">
+						<div class="topic-copy"><span class="topic-number">01 · MUSIQUE</span><h3>Des rythmes en dialogue</h3><p>Le chaâbi accompagne les fêtes et les rassemblements. Le malhoun mêle poésie chantée et musique. Le gnawa, porté par le guembri et les qraqeb, est lié à une histoire spirituelle et à des héritages africains. Les traditions amazighes, andalouses et sahariennes offrent d’autres paysages sonores.</p><p class="note">Instruments à découvrir : guembri, oud, bendir et qraqeb.</p></div>
+					</article>
+					<article class="topic" id="danse">
+						<img src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=900&q=80" alt="Danseurs en mouvement pendant une représentation" loading="lazy">
+						<div class="topic-copy"><span class="topic-number">02 · DANSE</span><h3>Le mouvement rassemble</h3><p>La danse ahidous des communautés amazighes du Moyen Atlas s’exécute souvent en cercle, au rythme des chants et des tambours. L’aḥwach du Souss réunit chants, percussions et mouvements collectifs. Chaque région possède ses gestes et ses occasions de célébration.</p><p class="note">Les formes et les noms varient selon les régions et les communautés.</p></div>
+					</article>
+					<article class="topic" id="cinema">
+						<img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80" alt="Salle de cinéma avec écran et rangées de sièges" loading="lazy">
+						<div class="topic-copy"><span class="topic-number">03 · CINÉMA</span><h3>Des récits d’ici et d’ailleurs</h3><p>Le cinéma marocain explore les transformations sociales, la mémoire, les langues et la vie quotidienne. Réalisatrices et réalisateurs travaillent en arabe, en amazighe, en darija et en français, avec des styles allant du documentaire à la fiction.</p><p class="note">Ouarzazate est aussi connue comme lieu de tournage de productions internationales et marocaines.</p></div>
+					</article>
+					<article class="topic" id="vetements">
+						<img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=80" alt="Tenue traditionnelle brodée portée lors d’une célébration" loading="lazy">
+						<div class="topic-copy"><span class="topic-number">04 · VÊTEMENTS</span><h3>Des étoffes et des savoir-faire</h3><p>Caftan, takchita, djellaba et vêtements amazighs témoignent de savoir-faire de couture, de broderie et de tissage. Les coupes, les matières et les ornements changent selon les régions, les usages et les occasions : quotidien, cérémonie ou fête.</p><p class="note">La broderie et le tissage sont des pratiques vivantes, transmises et réinventées.</p></div>
+					</article>
+					<article class="topic" id="folklore">
+						<img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=900&q=80" alt="Festival en plein air rassemblant artistes et spectateurs" loading="lazy">
+						<div class="topic-copy"><span class="topic-number">05 · FOLKLORE</span><h3>Des fêtes à vivre ensemble</h3><p>Moussem, fêtes saisonnières et festivals réunissent musique, danse, artisanat et récits locaux. Le moussem de Tan-Tan, par exemple, rassemble des communautés nomades du Sahara autour de leurs expressions culturelles et de leurs traditions.</p><p class="note">Le mot « folklore » recouvre des pratiques diverses, portées par des communautés bien vivantes.</p></div>
+					</article>
+				</div>
+			</div>
+		</section>
+		<section class="closing" aria-labelledby="closing-title">
+			<div class="wrap closing-inner"><div><span class="kicker">Culture en mouvement</span><h2 id="closing-title">Transmettre, créer, faire vivre</h2></div><p>La musique, les images, les vêtements et les fêtes racontent le Maroc au pluriel. Leur avenir se construit avec les artistes, les artisans et les communautés qui les font vivre.</p></div>
+		</section>
+	</main>
+	<footer><div class="wrap footer-inner"><div class="footer-brand">MAROC <span>2030</span> · Un héritage, un avenir</div><a href="index.html">Retour à Maroc 2030</a></div></footer>
+	<script>
+		const root=document.documentElement;
+		const body=document.body;
+		const menuButton=document.querySelector('.menu-btn');
+		const navigation=document.querySelector('#main-nav');
+		const status=document.querySelector('#display-status');
+		const contrastButton=document.querySelector('#contrast-toggle');
+		const motionButton=document.querySelector('#motion-toggle');
+		let textScale=1;
+		document.querySelector('#text-smaller').addEventListener('click',()=>{
+			textScale=Math.max(.85,Math.round((textScale-.1)*100)/100);
+			root.style.setProperty('--scale',textScale);
+			status.textContent='Taille du texte : '+Math.round(textScale*100)+' %';
+		});
+		document.querySelector('#text-larger').addEventListener('click',()=>{
+			textScale=Math.min(1.3,Math.round((textScale+.1)*100)/100);
+			root.style.setProperty('--scale',textScale);
+			status.textContent='Taille du texte : '+Math.round(textScale*100)+' %';
+		});
+		contrastButton.addEventListener('click',()=>{
+			const enabled=body.classList.toggle('high-contrast');
+			contrastButton.setAttribute('aria-pressed',String(enabled));
+			status.textContent=enabled?'Contraste élevé activé':'Contraste élevé désactivé';
+		});
+		motionButton.addEventListener('click',()=>{
+			const enabled=body.classList.toggle('reduce-motion');
+			motionButton.setAttribute('aria-pressed',String(enabled));
+			status.textContent=enabled?'Animations réduites':'Animations normales';
+		});
+		document.querySelector('#reset-display').addEventListener('click',()=>{
+			textScale=1;
+			root.style.setProperty('--scale',1);
+			body.classList.remove('high-contrast','reduce-motion');
+			contrastButton.setAttribute('aria-pressed','false');
+			motionButton.setAttribute('aria-pressed','false');
+			status.textContent='Affichage réinitialisé';
+		});
+		menuButton.addEventListener('click',()=>{
+			const isOpen=navigation.classList.toggle('open');
+			menuButton.setAttribute('aria-expanded',String(isOpen));
+			menuButton.setAttribute('aria-label',isOpen?'Fermer le menu':'Ouvrir le menu');
+		});
+		navigation.addEventListener('click',event=>{
+			if(event.target.closest('a')){
+				navigation.classList.remove('open');
+				menuButton.setAttribute('aria-expanded','false');
+				menuButton.setAttribute('aria-label','Ouvrir le menu');
+			}
+		});
+	</script>
+	<script src="assistant-site-data.js"></script>
+	<script src="assistant-site-about-data.js"></script>
+	<script src="assistant-site.js"></script>
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#123c35">
+	<meta name="description" content="Découvrez les écritures arabe et tifinaghe amazighe, comparez les lettres et essayez une translittération interactive.">
+	<title>Écritures arabe et amazighe — Maroc 2030</title>
+	<link rel="stylesheet" href="assistant-site.css">
+	<style>
+		:root{--green:#123c35;--green-light:#1d6251;--red:#c84335;--gold:#e5b968;--cream:#f7f3e9;--ink:#172a27;--muted:#66736d;--shadow:0 18px 48px #163c3020;--scale:1}
+		*{box-sizing:border-box}
+		html{font-size:calc(100% * var(--scale));scroll-behavior:smooth;scroll-padding-top:82px}
+		body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+		a{color:inherit;text-decoration:none}
+		button,textarea{font:inherit}
+		:focus-visible{outline:3px solid #c84335;outline-offset:3px}
+		.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+		.skip-link{position:absolute;left:12px;top:-60px;z-index:20;padding:10px 15px;background:#fff;color:var(--green);font-weight:800}
+		.skip-link:focus{top:12px}
+		header{position:sticky;top:0;z-index:10;background:#f7f3e9ed;backdrop-filter:blur(14px);border-bottom:1px solid #163c3012}
+		.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+		.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.04em;font-size:1.08rem}
+		.brand-mark{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:var(--gold);font-size:1.18rem}
+		.brand span:last-child{color:var(--red)}
+		nav{display:flex;align-items:center;gap:20px;font-size:.89rem;font-weight:650}
+		nav a:hover,nav a:focus-visible{color:var(--red)}
+		.nav-cta{padding:10px 16px;border:1px solid #123c3540;border-radius:99px}
+		.menu-btn{display:none;border:0;background:transparent;color:var(--green);font-size:1.6rem;cursor:pointer}
+		.access-tools{border-bottom:1px solid #163c3012;background:#e9e2d2}
+		.tools-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+		.tools-label{font-weight:800;font-size:.78rem;color:var(--green)}
+		.tool-buttons{display:flex;flex-wrap:wrap;gap:7px}
+		.tool-buttons button,.control-button{border:1px solid #123c3560;background:#fff;color:var(--ink);border-radius:4px;padding:8px 11px;font:inherit;font-weight:700;font-size:.8rem;cursor:pointer}
+		.tool-buttons button:hover,.tool-buttons button[aria-pressed="true"],.control-button:hover{background:var(--green);color:#fff;border-color:var(--green)}
+		.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+		.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--green);color:#fff;min-height:570px;display:flex;align-items:center}
+		.glyph-canvas{position:absolute;inset:0;z-index:-1;display:block;width:100%;height:100%;background:radial-gradient(ellipse at 70% 50%,#1d6251 0%,#123c35 53%,#0b2825 100%)}
+		.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b2825ed 0%,#0b2825bf 42%,#0b282550 100%);pointer-events:none}
+		.hero-content{position:relative;z-index:1;max-width:760px;padding:88px 0}
+		.eyebrow{display:flex;gap:11px;align-items:center;color:var(--gold);font-size:.73rem;font-weight:800;text-transform:uppercase;letter-spacing:.16em}
+		.eyebrow:before{content:"";width:28px;height:2px;background:var(--gold)}
+		h1,h2,h3,p{margin-top:0}
+		h1{margin:23px 0;font-size:clamp(3rem,7vw,6.6rem);line-height:.98;letter-spacing:-.065em}
+		.hero p{max-width:610px;margin:0;color:#e4e9e5;font-size:1.12rem}
+		.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+		.hero-actions a{padding:11px 15px;border:1px solid #ffffff70;border-radius:4px;font-size:.86rem;font-weight:750}
+		.hero-actions a:first-child{border-color:var(--gold);background:var(--gold);color:#20312b}
+		.section{padding:76px 0}
+		.intro-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:center}
+		.section-label{color:var(--red);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.72rem}
+		.intro h2,.section-heading h2{font-size:clamp(2rem,4vw,3.55rem);line-height:1.07;letter-spacing:-.05em;margin:12px 0 18px}
+		.intro-copy{font-size:1.02rem;color:var(--muted);max-width:680px;margin:0}
+		.tool-section{background:#e9e2d2}
+		.section-heading{max-width:760px;margin-bottom:30px}
+		.section-heading h2{margin-bottom:12px}
+		.section-heading p{margin:0;color:var(--muted)}
+		.translator{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+		.input-panel,.output-panel{padding:24px;background:#fff;border-top:3px solid var(--green);box-shadow:var(--shadow)}
+		.output-panel{border-top-color:var(--red)}
+		.field-label{display:block;margin-bottom:9px;color:var(--green);font-size:.85rem;font-weight:800}
+		textarea{display:block;width:100%;min-height:124px;padding:13px;border:1px solid #123c3550;border-radius:4px;background:#fcfbf7;color:var(--ink);resize:vertical;line-height:1.7}
+		textarea::placeholder{color:#697770}
+		.input-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:12px}
+		.sample-button{border:0;background:transparent;color:var(--red);font-size:.8rem;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+		.script-switch{display:flex;gap:8px;margin-bottom:12px}
+		.script-switch button{padding:8px 12px;border:1px solid #123c3550;border-radius:4px;background:#fff;color:var(--green);font-size:.82rem;font-weight:800;cursor:pointer}
+		.script-switch button[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+		.output-text{min-height:124px;padding:18px;border:1px solid #123c3520;border-radius:4px;background:#f7f3e9;font-size:1.7rem;line-height:1.8;overflow-wrap:anywhere;white-space:pre-wrap}
+		.output-text[dir="rtl"]{text-align:right;font-family:"Noto Naskh Arabic","Segoe UI",serif}
+		.transliteration-note{margin:12px 0 0;color:var(--muted);font-size:.78rem}
+		.practice-section{background:#e9e2d2}
+		.practice-grid{display:grid;grid-template-columns:minmax(230px,.7fr) minmax(0,1.3fr);gap:22px;align-items:start}
+		.practice-target,.practice-board{padding:22px;background:#fff;border-top:3px solid var(--green);box-shadow:var(--shadow)}
+		.practice-target h3{margin:0 0 6px;font-size:1.2rem}
+		.practice-target p{margin:0;color:var(--muted);font-size:.86rem}
+		.word-choices{display:grid;gap:8px;margin-top:16px}
+		.word-choice{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:10px 12px;border:1px solid #123c3540;border-radius:4px;background:#fff;color:var(--ink);text-align:left;cursor:pointer}
+		.word-choice[aria-pressed="true"]{border-color:var(--green);background:#edf3ef}
+		.word-choice .arabic-word{font-family:"Noto Naskh Arabic","Segoe UI Historic",serif;font-size:1.3rem;color:var(--green)}
+		.practice-board{border-top-color:var(--red)}
+		.practice-prompt{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}
+		.practice-prompt p{margin:0;color:var(--muted);font-size:.85rem}
+		.practice-prompt strong{display:block;color:var(--green);font-family:"Noto Naskh Arabic","Segoe UI Historic",serif;font-size:1.8rem;line-height:1.3}
+		.practice-controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+		.practice-controls button{padding:8px 11px;border:1px solid #123c3550;border-radius:4px;background:#fff;color:var(--green);font-size:.8rem;font-weight:750;cursor:pointer}
+		.practice-controls button[aria-pressed="true"],.practice-controls button:hover{background:var(--green);color:#fff}
+		.writing-canvas{display:block;width:100%;height:280px;border:1px solid #123c3550;border-radius:4px;background-color:#fff;background-image:repeating-linear-gradient(0deg,transparent 0,transparent 49px,#e6e9e3 50px);touch-action:none;cursor:crosshair}
+		.practice-help{margin:9px 0 0;color:var(--muted);font-size:.76rem}
+		.high-contrast .practice-target,.high-contrast .practice-board{background:#000;color:#fff;border-color:#ffec00}
+		.high-contrast .word-choice,.high-contrast .practice-controls button{background:#000;color:#fff;border-color:#ffec00}
+		.high-contrast .word-choice[aria-pressed="true"],.high-contrast .practice-controls button[aria-pressed="true"]{background:#ffec00;color:#000}
+		.high-contrast .word-choice .arabic-word,.high-contrast .practice-prompt strong{color:#ffec00}
+		.high-contrast .writing-canvas{background-color:#000;border-color:#ffec00;background-image:repeating-linear-gradient(0deg,transparent 0,transparent 49px,#444 50px)}
+		.alphabets{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+		.alphabet-panel{background:#fff;border-radius:5px;box-shadow:var(--shadow);overflow:hidden}
+		.alphabet-head{padding:20px 22px;background:var(--green);color:#fff}
+		.alphabet-panel:nth-child(2) .alphabet-head{background:#a5362b}
+		.alphabet-head h3{margin:0 0 4px;font-size:1.2rem}
+		.alphabet-head p{margin:0;color:#e5e9e6;font-size:.81rem}
+		.letter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#e2ddd2;padding:1px}
+		.letter{min-width:0;min-height:92px;display:grid;place-items:center;align-content:center;gap:1px;padding:8px;background:#fff;text-align:center}
+		.letter-glyph{color:var(--green);font-size:2rem;line-height:1.2}
+		.tifinagh-panel .letter-glyph{font-family:"Noto Sans Tifinagh","Segoe UI Historic",sans-serif}
+		.letter-sound{color:var(--muted);font-size:.76rem;font-weight:750}
+		.letter-name{color:#77827c;font-size:.65rem}
+		.letter-footnote{padding:14px 18px;margin:0;color:var(--muted);font-size:.77rem}
+		.info-strip{margin-top:22px;padding:18px 20px;border-left:3px solid var(--gold);background:#e9e2d2;color:var(--muted);font-size:.88rem}
+		.info-strip strong{color:var(--green)}
+		.resources{background:var(--green);color:#fff;padding:56px 0}
+		.resources-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+		.resources h2{margin:0;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.12}
+		.resources p{margin:0;color:#c3d0c8}
+		.resource-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px}
+		.resource-links a{color:var(--gold);font-size:.83rem;font-weight:750;text-decoration:underline;text-underline-offset:4px}
+		footer{background:#0d2f2a;color:#c6d3cc;padding:26px 0;font-size:.8rem}
+		.footer-inner{display:flex;justify-content:space-between;gap:15px;align-items:center}
+		.footer-brand{font-weight:850;color:#fff}
+		.footer-brand span{color:var(--gold)}
+		.high-contrast{--cream:#000;--ink:#fff;--muted:#fff;--green:#000;--red:#ff5548;--gold:#ffec00;background:#000;color:#fff}
+		.high-contrast header,.high-contrast .access-tools,.high-contrast .input-panel,.high-contrast .output-panel,.high-contrast .alphabet-panel{background:#000;color:#fff;border-color:#ffec00}
+		.high-contrast nav a,.high-contrast .brand,.high-contrast .intro h2,.high-contrast .section-heading h2,.high-contrast .field-label,.high-contrast .letter-glyph,.high-contrast .tools-label{color:#ffec00}
+		.high-contrast textarea,.high-contrast .output-text,.high-contrast .letter{background:#000;color:#fff;border-color:#ffec00}
+		.high-contrast .resources{background:#000;border-block:2px solid #ffec00}
+		.reduce-motion,.reduce-motion *,.reduce-motion *::before,.reduce-motion *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+		@media(max-width:850px){nav{gap:14px}.intro-grid,.resources-grid{grid-template-columns:1fr;gap:24px}.translator,.alphabets,.practice-grid{grid-template-columns:1fr}}
+		@media(max-width:600px){.wrap{width:min(100% - 32px,1160px)}.nav{height:66px}.menu-btn{display:block}nav{display:none;position:absolute;top:66px;left:0;right:0;padding:16px;background:var(--cream);border-bottom:1px solid #163c3012;flex-direction:column;align-items:stretch;gap:4px}nav.open{display:flex}nav a{padding:10px 12px}.nav-cta{text-align:center}.tools-inner{align-items:flex-start;flex-direction:column}.hero{min-height:500px}.hero-content{padding:70px 0}.hero p{font-size:1rem}.section{padding:56px 0}.input-panel,.output-panel,.practice-target,.practice-board{padding:18px}.practice-prompt{align-items:flex-start;flex-direction:column}.writing-canvas{height:230px}.letter-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.letter{min-height:82px;padding:6px}.letter-glyph{font-size:1.8rem}.resources{padding:44px 0}.footer-inner{align-items:flex-start;flex-direction:column}}
+		@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+	</style>
+	<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+</head>
+<body>
+	<a class="skip-link" href="#contenu">Aller au contenu principal</a>
+	<header>
+		<div class="wrap nav">
+			<a class="brand" href="index.html#accueil" aria-label="Maroc 2030, retour à l’accueil"><span class="brand-mark">✳</span><span>MAROC <span>2030</span></span></a>
+			<button class="menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+			<nav id="main-nav" aria-label="Navigation principale">
+				<a href="#convertisseur">Convertisseur</a><a href="#pratique">Écriture tactile</a><a href="#alphabets">Alphabets</a><a href="art-marocain.html">Arts du Maroc</a><a href="musique-marocaine.html">Musique</a><a href="proverbes-marocains.html">Proverbes</a><a href="a-propos.html">À propos</a><a href="index.html#accueil" class="nav-cta">Accueil</a>
+			</nav>
+		</div>
+	</header>
+	<aside class="access-tools" aria-label="Options d’accessibilité">
+		<div class="wrap tools-inner">
+			<span class="tools-label">Affichage</span>
+			<div class="tool-buttons">
+				<button type="button" id="text-smaller" aria-label="Réduire la taille du texte">A− Texte</button>
+				<button type="button" id="text-larger" aria-label="Agrandir la taille du texte">A+ Texte</button>
+				<button type="button" id="contrast-toggle" aria-pressed="false">Contraste élevé</button>
+				<button type="button" id="motion-toggle" aria-pressed="false">Réduire les animations</button>
+				<button type="button" id="reset-display">Réinitialiser</button>
+			</div>
+			<span class="visually-hidden" id="display-status" aria-live="polite"></span>
+		</div>
+	</aside>
+	<main id="contenu">
+		<section class="hero" aria-labelledby="page-title">
+			<canvas class="glyph-canvas" id="glyph-canvas" aria-hidden="true"></canvas>
+			<div class="wrap hero-content">
+				<div class="eyebrow">Lettres, langues et formes</div>
+				<h1 id="page-title">Deux écritures.<br>Des mondes à lire.</h1>
+				<p>Explorez l’alphabet arabe et le tifinaghe amazighe, comparez leurs lettres et essayez une translittération interactive dans un espace typographique animé.</p>
+				<div class="hero-actions"><a href="#convertisseur">Essayer le convertisseur</a><a href="#alphabets">Voir les alphabets</a></div>
+			</div>
+		</section>
+		<section class="section" aria-labelledby="intro-title">
+			<div class="wrap intro-grid">
+				<div><div class="section-label">Écritures du Maroc</div><h2 id="intro-title">Une lettre peut changer de forme selon la langue et le contexte</h2></div>
+				<p class="intro-copy">L’arabe s’écrit de droite à gauche avec une écriture cursive où les lettres se lient et prennent plusieurs formes. L’amazighe s’écrit notamment en tifinaghe, avec des caractères propres et une direction de gauche à droite. Les deux écritures sont utilisées au Maroc. Cet outil rapproche des lettres; il ne traduit pas le sens des mots.</p>
+			</div>
+		</section>
+		<section class="section tool-section" id="convertisseur" aria-labelledby="convert-title">
+			<div class="wrap">
+				<div class="section-heading"><div class="section-label">À vous d’essayer</div><h2 id="convert-title">Translittérer quelques lettres</h2><p>Écrivez en alphabet latin pour voir une correspondance approximative en arabe ou en tifinaghe. La translittération varie selon les conventions et ne remplace ni la traduction ni un clavier linguistique.</p></div>
+				<div class="translator">
+					<div class="input-panel"><label class="field-label" for="latin-input">Texte en caractères latins</label><textarea id="latin-input" maxlength="180" placeholder="Ex. azul, tamazight, salam" spellcheck="false"></textarea><div class="input-actions"><button class="control-button" id="clear-input" type="button">Effacer</button><button class="sample-button" id="sample-azul" type="button">Exemple : azul</button><button class="sample-button" id="sample-salam" type="button">Exemple : salam</button></div></div>
+					<div class="output-panel"><span class="field-label">Écriture de sortie</span><div class="script-switch" role="group" aria-label="Choisir l’écriture de sortie"><button type="button" data-script="tifinagh" aria-pressed="true">Tifinaghe</button><button type="button" data-script="arabic" aria-pressed="false">Arabe</button></div><div class="output-text" id="output-text" dir="ltr" lang="zgh" aria-live="polite">ⴰⵣⵓⵍ</div><p class="transliteration-note" id="conversion-note">Correspondances simplifiées en tifinaghe; les sons amazighs ne se retranscrivent pas toujours lettre à lettre.</p></div>
+				</div>
+			</div>
+		</section>
+		<section class="section practice-section" id="pratique" aria-labelledby="practice-title">
+			<div class="wrap">
+				<div class="section-heading"><div class="section-label">Au doigt, au stylet ou à la souris</div><h2 id="practice-title">Essayer d’écrire en arabe</h2><p>Choisissez un mot, observez le modèle puis tracez-le dans la zone. Le canevas permet de s’entraîner; il ne reconnaît pas encore l’écriture manuscrite.</p></div>
+				<div class="practice-grid">
+					<div class="practice-target"><h3>Choisir un mot</h3><p>Commencez par un mot court, puis effacez la zone pour recommencer.</p><div class="word-choices" role="group" aria-label="Mots arabes à pratiquer">
+						<button class="word-choice" type="button" data-word="سلام" data-pronunciation="salām" data-meaning="paix, salut" aria-pressed="true"><span>Paix, salut</span><span class="arabic-word" lang="ar" dir="rtl">سلام</span></button>
+						<button class="word-choice" type="button" data-word="مرحبا" data-pronunciation="marḥaban" data-meaning="bonjour, bienvenue" aria-pressed="false"><span>Bonjour, bienvenue</span><span class="arabic-word" lang="ar" dir="rtl">مرحبا</span></button>
+						<button class="word-choice" type="button" data-word="شكرا" data-pronunciation="shukran" data-meaning="merci" aria-pressed="false"><span>Merci</span><span class="arabic-word" lang="ar" dir="rtl">شكرا</span></button>
+					</div></div>
+					<div class="practice-board"><div class="practice-prompt"><div><span class="field-label">Mot à écrire</span><strong id="practice-word" lang="ar" dir="rtl">سلام</strong></div><p id="practice-meaning">salām · paix, salut</p></div>
+						<div class="practice-controls"><button type="button" id="guide-toggle" aria-pressed="true">Masquer le modèle pâle</button><button type="button" id="undo-stroke">Annuler le dernier trait</button><button type="button" id="clear-pad">Effacer</button></div>
+						<canvas class="writing-canvas" id="writing-canvas" aria-label="Zone de pratique tactile pour écrire le mot arabe sélectionné" aria-describedby="writing-help"></canvas>
+						<p class="practice-help" id="writing-help">Faites glisser un doigt, un stylet ou la souris dans la zone. Le modèle pâle peut être activé ou masqué. Votre dessin reste sur cet appareil et n’est pas enregistré.</p>
+						<span class="visually-hidden" id="writing-status" aria-live="polite"></span>
+					</div>
+				</div>
+			</div>
+		</section>
+		<section class="section" id="alphabets" aria-labelledby="alphabets-title">
+			<div class="wrap">
+				<div class="section-heading"><div class="section-label">Repères visuels</div><h2 id="alphabets-title">Comparer les lettres</h2><p>Les équivalences latines servent de guide de lecture. La prononciation exacte dépend des langues et des usages.</p></div>
+				<div class="alphabets">
+					<section class="alphabet-panel" aria-labelledby="arabic-title"><div class="alphabet-head"><h3 id="arabic-title">Alphabet arabe</h3><p>Lecture de droite à gauche · formes liées selon la position</p></div><div class="letter-grid" id="arabic-grid" lang="ar" dir="rtl"></div><p class="letter-footnote">Les voyelles brèves sont souvent indiquées par des signes diacritiques ou omises dans l’écriture courante. La table montre des lettres isolées.</p></section>
+					<section class="alphabet-panel tifinagh-panel" aria-labelledby="tifinagh-title"><div class="alphabet-head"><h3 id="tifinagh-title">Alphabet amazighe · tifinaghe</h3><p>Alphabet IRCAM · lecture de gauche à droite</p></div><div class="letter-grid" id="tifinagh-grid" lang="zgh" dir="ltr"></div><p class="letter-footnote">L’alphabet tifinaghe standardisé comporte des caractères simples et des lettres composées, par exemple ⴳⵯ.</p></section>
+				</div>
+				<div class="info-strip"><strong>À retenir :</strong> une translittération indique des sons au moyen d’un autre alphabet; une traduction transmet le sens. L’arabe marocain (darija), l’arabe standard et les variétés amazighes ont leurs propres particularités.</div>
+			</div>
+		</section>
+		<section class="resources" aria-labelledby="resources-title">
+			<div class="wrap resources-grid"><div><div class="eyebrow">Pour aller plus loin</div><h2 id="resources-title">Des ressources sur les langues et les écritures</h2></div><div><p>Consultez des références institutionnelles pour découvrir les alphabets et leur contexte.</p><div class="resource-links"><a href="https://www.ircam.ma/" target="_blank" rel="noopener noreferrer">Institut Royal de la Culture Amazighe</a><a href="https://unicode.org/charts/PDF/U2D30.pdf" target="_blank" rel="noopener noreferrer">Table Unicode Tifinagh</a><a href="https://unicode.org/charts/PDF/U0600.pdf" target="_blank" rel="noopener noreferrer">Table Unicode arabe</a></div></div></div>
+		</section>
+	</main>
+	<footer><div class="wrap footer-inner"><div class="footer-brand">MAROC <span>2030</span> · Langues et écritures</div><a href="index.html#accueil">Retour à l’accueil</a></div></footer>
+	<script>
+		const tifinaghLetters=[
+			['ⴰ','a'],['ⴱ','b'],['ⴳ','g'],['ⴳⵯ','gw'],['ⴷ','d'],['ⴹ','ḍ'],['ⴻ','e'],['ⴼ','f'],['ⴽ','k'],['ⴽⵯ','kw'],['ⵀ','h'],['ⵃ','ḥ'],['ⵄ','ɛ'],['ⵅ','x'],['ⵇ','q'],['ⵉ','i'],['ⵊ','j'],['ⵍ','l'],['ⵎ','m'],['ⵏ','n'],['ⵓ','u'],['ⵔ','r'],['ⵕ','ṛ'],['ⵖ','ɣ'],['ⵙ','s'],['ⵚ','ṣ'],['ⵛ','c / ch'],['ⵜ','t'],['ⵟ','ṭ'],['ⵡ','w'],['ⵢ','y'],['ⵣ','z'],['ⵥ','ẓ']
+		];
+		const arabicLetters=[
+			['ا','a / ā','alif'],['ب','b','bā’'],['ت','t','tā’'],['ث','th','thā’'],['ج','j','jīm'],['ح','ḥ','ḥā’'],['خ','kh','khā’'],['د','d','dāl'],['ذ','dh','dhāl'],['ر','r','rā’'],['ز','z','zāy'],['س','s','sīn'],['ش','sh','shīn'],['ص','ṣ','ṣād'],['ض','ḍ','ḍād'],['ط','ṭ','ṭā’'],['ظ','ẓ','ẓā’'],['ع','ʿ / 3','ʿayn'],['غ','gh','ghayn'],['ف','f','fā’'],['ق','q','qāf'],['ك','k','kāf'],['ل','l','lām'],['م','m','mīm'],['ن','n','nūn'],['ه','h','hā’'],['و','w / ū','wāw'],['ي','y / ī','yā’'],['ء','’','hamza'],['ة','a / at','tā’ marbūṭa']
+		];
+		const tifinaghMap={a:'ⴰ',b:'ⴱ',g:'ⴳ',gw:'ⴳⵯ',d:'ⴷ','ḍ':'ⴹ',e:'ⴻ',f:'ⴼ',k:'ⴽ',kw:'ⴽⵯ',h:'ⵀ','ḥ':'ⵃ',"ɛ":'ⵄ',x:'ⵅ',kh:'ⵅ',q:'ⵇ',i:'ⵉ',j:'ⵊ',l:'ⵍ',m:'ⵎ',n:'ⵏ',u:'ⵓ',r:'ⵔ','ṛ':'ⵕ','ɣ':'ⵖ',gh:'ⵖ',s:'ⵙ','ṣ':'ⵚ',c:'ⵛ',ch:'ⵛ',t:'ⵜ','ṭ':'ⵟ',w:'ⵡ',y:'ⵢ',z:'ⵣ','ẓ':'ⵥ'};
+		const arabicMap={a:'ا',ā:'ا',b:'ب',t:'ت',th:'ث',j:'ج',ḥ:'ح',kh:'خ',d:'د',dh:'ذ',r:'ر',z:'ز',s:'س',sh:'ش','ṣ':'ص','ḍ':'ض','ṭ':'ط','ẓ':'ظ','3':'ع',"ʿ":'ع',gh:'غ',f:'ف',q:'ق',k:'ك',l:'ل',m:'م',n:'ن',h:'ه',w:'و',u:'و',ū:'و',y:'ي',i:'ي',ī:'ي',"'":'ء'};
+		const root=document.documentElement;
+		const body=document.body;
+		const input=document.querySelector('#latin-input');
+		const output=document.querySelector('#output-text');
+		const note=document.querySelector('#conversion-note');
+		const displayStatus=document.querySelector('#display-status');
+		const contrastButton=document.querySelector('#contrast-toggle');
+		const motionButton=document.querySelector('#motion-toggle');
+		const menuButton=document.querySelector('.menu-btn');
+		const navigation=document.querySelector('#main-nav');
+		let activeScript='tifinagh';
+		let textScale=1;
+		function renderLetterGrid(targetId,letters,includeName=false){
+			const grid=document.getElementById(targetId);
+			for(const [glyph,sound,name] of letters){
+				const item=document.createElement('div');
+				item.className='letter';
+				const glyphNode=document.createElement('span');
+				glyphNode.className='letter-glyph';
+				glyphNode.textContent=glyph;
+				const soundNode=document.createElement('span');
+				soundNode.className='letter-sound';
+				soundNode.textContent=sound;
+				item.append(glyphNode,soundNode);
+				if(includeName){
+					const nameNode=document.createElement('span');
+					nameNode.className='letter-name';
+					nameNode.textContent=name;
+					item.append(nameNode);
+				}
+				grid.append(item);
+			}
+		}
+		function transliterate(text,map){
+			const tokens=Object.keys(map).sort((first,second)=>second.length-first.length);
+			let result='';
+			for(let index=0;index<text.length;){
+				const char=text[index];
+				if(/\s/.test(char)){result+=char;index++;continue;}
+				const token=tokens.find(candidate=>text.slice(index,index+candidate.length).toLocaleLowerCase('fr')===candidate);
+				if(token){result+=map[token];index+=token.length;}else{result+=char;index++;}
+			}
+			return result;
+		}
+		function updateOutput(){
+			output.textContent=transliterate(input.value,activeScript==='arabic'?arabicMap:tifinaghMap);
+			output.dir=activeScript==='arabic'?'rtl':'ltr';
+			output.lang=activeScript==='arabic'?'ar':'zgh';
+			note.textContent=activeScript==='arabic'?'Correspondances latines simplifiées vers les lettres arabes; les voyelles et les sons dialectaux demandent parfois une convention différente.':'Correspondances simplifiées en tifinaghe; certains sons amazighs ne se retranscrivent pas toujours lettre à lettre.';
+		}
+		renderLetterGrid('arabic-grid',arabicLetters,true);
+		renderLetterGrid('tifinagh-grid',tifinaghLetters);
+		input.addEventListener('input',updateOutput);
+		for(const button of document.querySelectorAll('.script-switch button')){
+			button.addEventListener('click',()=>{
+				activeScript=button.dataset.script;
+				for(const option of document.querySelectorAll('.script-switch button'))option.setAttribute('aria-pressed',String(option===button));
+				updateOutput();
+			});
+		}
+		document.querySelector('#sample-azul').addEventListener('click',()=>{input.value='azul';updateOutput();input.focus();});
+		document.querySelector('#sample-salam').addEventListener('click',()=>{input.value='salam';updateOutput();input.focus();});
+		document.querySelector('#clear-input').addEventListener('click',()=>{input.value='';updateOutput();input.focus();});
+		document.querySelector('#text-smaller').addEventListener('click',()=>{textScale=Math.max(.85,Math.round((textScale-.1)*100)/100);root.style.setProperty('--scale',textScale);displayStatus.textContent='Taille du texte : '+Math.round(textScale*100)+' %';});
+		document.querySelector('#text-larger').addEventListener('click',()=>{textScale=Math.min(1.3,Math.round((textScale+.1)*100)/100);root.style.setProperty('--scale',textScale);displayStatus.textContent='Taille du texte : '+Math.round(textScale*100)+' %';});
+		const writingCanvas=document.querySelector('#writing-canvas');
+		const writingContext=writingCanvas.getContext('2d');
+		const writingStatus=document.querySelector('#writing-status');
+		const practiceWordNode=document.querySelector('#practice-word');
+		const practiceMeaningNode=document.querySelector('#practice-meaning');
+		const guideToggle=document.querySelector('#guide-toggle');
+		let practiceWord='سلام';
+		let showPracticeGuide=true;
+		let activePointer=null;
+		let activeStroke=null;
+		let strokes=[];
+		function redrawWritingCanvas(){
+			const bounds=writingCanvas.getBoundingClientRect();
+			const ratio=Math.min(window.devicePixelRatio||1,2);
+			const pixelWidth=Math.max(1,Math.round(bounds.width*ratio));
+			const pixelHeight=Math.max(1,Math.round(bounds.height*ratio));
+			if(writingCanvas.width!==pixelWidth||writingCanvas.height!==pixelHeight){
+				writingCanvas.width=pixelWidth;
+				writingCanvas.height=pixelHeight;
+			}
+			writingContext.setTransform(ratio,0,0,ratio,0,0);
+			writingContext.clearRect(0,0,bounds.width,bounds.height);
+			if(showPracticeGuide){
+				writingContext.save();
+				writingContext.direction='rtl';
+				writingContext.textAlign='center';
+				writingContext.textBaseline='middle';
+				writingContext.font=Math.min(122,bounds.width*.38)+'px "Noto Naskh Arabic", "Segoe UI Historic", serif';
+				writingContext.globalAlpha=body.classList.contains('high-contrast')?.3:.15;
+				writingContext.fillStyle=body.classList.contains('high-contrast')?'#ffec00':'#123c35';
+				writingContext.fillText(practiceWord,bounds.width/2,bounds.height/2);
+				writingContext.restore();
+			}
+			writingContext.save();
+			writingContext.lineWidth=5;
+			writingContext.lineCap='round';
+			writingContext.lineJoin='round';
+			writingContext.strokeStyle=body.classList.contains('high-contrast')?'#ffec00':'#123c35';
+			for(const stroke of strokes){
+				if(!stroke.length)continue;
+				writingContext.beginPath();
+				writingContext.moveTo(stroke[0].x*bounds.width,stroke[0].y*bounds.height);
+				if(stroke.length===1){
+					writingContext.lineTo(stroke[0].x*bounds.width+.1,stroke[0].y*bounds.height+.1);
+				}else{
+					for(let index=1;index<stroke.length;index++)writingContext.lineTo(stroke[index].x*bounds.width,stroke[index].y*bounds.height);
+				}
+				writingContext.stroke();
+			}
+			writingContext.restore();
+		}
+		function canvasPoint(event){
+			const bounds=writingCanvas.getBoundingClientRect();
+			return{x:Math.max(0,Math.min(1,(event.clientX-bounds.left)/bounds.width)),y:Math.max(0,Math.min(1,(event.clientY-bounds.top)/bounds.height))};
+		}
+		writingCanvas.addEventListener('pointerdown',event=>{
+			if(activePointer!==null)return;
+			event.preventDefault();
+			activePointer=event.pointerId;
+			activeStroke=[];
+			strokes.push(activeStroke);
+			activeStroke.push(canvasPoint(event));
+			writingCanvas.setPointerCapture(event.pointerId);
+			redrawWritingCanvas();
+		});
+		writingCanvas.addEventListener('pointermove',event=>{
+			if(event.pointerId!==activePointer||!activeStroke)return;
+			event.preventDefault();
+			activeStroke.push(canvasPoint(event));
+			redrawWritingCanvas();
+		});
+		function finishStroke(event){
+			if(event.pointerId!==activePointer)return;
+			activePointer=null;
+			activeStroke=null;
+			writingStatus.textContent='Trait ajouté.';
+		}
+		writingCanvas.addEventListener('pointerup',finishStroke);
+		writingCanvas.addEventListener('pointercancel',finishStroke);
+		writingCanvas.addEventListener('lostpointercapture',finishStroke);
+		for(const choice of document.querySelectorAll('.word-choice')){
+			choice.addEventListener('click',()=>{
+				if(activePointer!==null)writingCanvas.releasePointerCapture(activePointer);
+				activePointer=null;
+				activeStroke=null;
+				strokes=[];
+				practiceWord=choice.dataset.word;
+				practiceWordNode.textContent=practiceWord;
+				practiceMeaningNode.textContent=choice.dataset.pronunciation+' · '+choice.dataset.meaning;
+				for(const option of document.querySelectorAll('.word-choice'))option.setAttribute('aria-pressed',String(option===choice));
+				redrawWritingCanvas();
+				writingStatus.textContent='Nouveau mot sélectionné : '+choice.dataset.pronunciation+'.';
+			});
+		}
+		guideToggle.addEventListener('click',()=>{
+			showPracticeGuide=!showPracticeGuide;
+			guideToggle.setAttribute('aria-pressed',String(showPracticeGuide));
+			guideToggle.textContent=showPracticeGuide?'Masquer le modèle pâle':'Afficher le modèle pâle';
+			redrawWritingCanvas();
+		});
+		document.querySelector('#undo-stroke').addEventListener('click',()=>{
+			if(activePointer!==null){writingCanvas.releasePointerCapture(activePointer);activePointer=null;activeStroke=null;}
+			strokes.pop();
+			redrawWritingCanvas();
+			writingStatus.textContent='Dernier trait annulé.';
+		});
+		document.querySelector('#clear-pad').addEventListener('click',()=>{
+			if(activePointer!==null){writingCanvas.releasePointerCapture(activePointer);activePointer=null;activeStroke=null;}
+			strokes=[];
+			redrawWritingCanvas();
+			writingStatus.textContent='Zone effacée.';
+		});
+		new ResizeObserver(redrawWritingCanvas).observe(writingCanvas.parentElement);
+		redrawWritingCanvas();
+		contrastButton.addEventListener('click',()=>{const enabled=body.classList.toggle('high-contrast');contrastButton.setAttribute('aria-pressed',String(enabled));displayStatus.textContent=enabled?'Contraste élevé activé':'Contraste élevé désactivé';redrawWritingCanvas();});
+		motionButton.addEventListener('click',()=>{const enabled=body.classList.toggle('reduce-motion');motionButton.setAttribute('aria-pressed',String(enabled));motionButton.setAttribute('aria-label',enabled?'Reprendre les animations':'Réduire les animations');displayStatus.textContent=enabled?'Animations réduites':'Animations normales';});
+		document.querySelector('#reset-display').addEventListener('click',()=>{textScale=1;root.style.setProperty('--scale',1);body.classList.remove('high-contrast','reduce-motion');contrastButton.setAttribute('aria-pressed','false');motionButton.setAttribute('aria-pressed','false');motionButton.setAttribute('aria-label','Réduire les animations');redrawWritingCanvas();stopAnimation=reduceMotionQuery.matches;if(!stopAnimation){if(renderer)requestAnimationFrame(animate);else requestAnimationFrame(drawFallback);}displayStatus.textContent='Affichage réinitialisé';});
+		menuButton.addEventListener('click',()=>{const isOpen=navigation.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(isOpen));menuButton.setAttribute('aria-label',isOpen?'Fermer le menu':'Ouvrir le menu');});
+		navigation.addEventListener('click',event=>{if(event.target.closest('a')){navigation.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Ouvrir le menu');}});
+		const canvas=document.querySelector('#glyph-canvas');
+		const reduceMotionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
+		let stopAnimation=reduceMotionQuery.matches;
+		let renderer=null;
+		let scene=null;
+		let camera=null;
+		let letterGroup=null;
+		let fallbackContext=null;
+		let width=0;
+		let height=0;
+		function setupThreeScene(){
+			if(!window.THREE)throw new Error('Three.js indisponible');
+			renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+			renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+			renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
+			scene=new THREE.Scene();
+			camera=new THREE.PerspectiveCamera(42,canvas.clientWidth/canvas.clientHeight,.1,100);
+			camera.position.z=9;
+			letterGroup=new THREE.Group();
+			scene.add(letterGroup,ringGroup);
+			const symbols=['ا','ⴰ','ع','ⵣ','ب','ⵎ','ش','ⴳⵯ','م','ⵖ'];
+			const colors=['#e5b968','#f6f1e5','#d98368','#a7c7ae'];
+			for(let index=0;index<symbols.length;index++){
+				const tile=document.createElement('canvas');
+				tile.width=256;tile.height=256;
+				const context=tile.getContext('2d');
+				context.clearRect(0,0,256,256);
+				context.textAlign='center';context.textBaseline='middle';context.direction=index%2===0?'rtl':'ltr';
+				context.font='150px "Segoe UI Historic", "Noto Sans Arabic", serif';
+				context.fillStyle=colors[index%colors.length];
+				context.fillText(symbols[index],128,133);
+				const texture=new THREE.CanvasTexture(tile);
+				texture.colorSpace=THREE.SRGBColorSpace;
+				const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true,depthWrite:false}));
+				sprite.position.set((index%5-2)*1.8,Math.floor(index/5)*2.1-.85,(index%3-1)*.7);
+				sprite.scale.set(index%3===0?1.55:1.2,index%3===0?1.55:1.2,1);
+				sprite.userData.phase=index*.7;
+				letterGroup.add(sprite);
+			}
+			const ringGeometry=new THREE.TorusGeometry(3.55,.012,8,120);
+			for(let index=0;index<3;index++){
+				const ring=new THREE.Mesh(ringGeometry,new THREE.MeshBasicMaterial({color:index===1?0xe5b968:0xffffff,transparent:true,opacity:.2}));
+				ring.rotation.set(index*.6,index*.8,index*.3);
+				ringGroup.add(ring);
+			}
+		}
+		const ringGroup=new THREE.Group();
+		function resizeCanvas(){
+			width=canvas.clientWidth;height=canvas.clientHeight;
+			if(renderer){renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();}
+			if(fallbackContext)drawFallback(0);
+		}
+		function drawFallback(time){
+			if(!fallbackContext)return;
+			const ratio=Math.min(window.devicePixelRatio||1,2);
+			canvas.width=Math.max(1,Math.floor(canvas.clientWidth*ratio));canvas.height=Math.max(1,Math.floor(canvas.clientHeight*ratio));
+			const context=fallbackContext;context.setTransform(ratio,0,0,ratio,0,0);
+			const w=canvas.clientWidth,h=canvas.clientHeight;
+			context.clearRect(0,0,w,h);
+			const glyphs=['ا','ⴰ','ع','ⵣ','ب','ⵎ','ش','ⴳⵯ','م','ⵖ'];
+			for(let index=0;index<glyphs.length;index++){
+				const x=w*(.58+(index%5)*.09)+Math.sin(time*.0004+index)*12;
+				const y=h*(.28+Math.floor(index/5)*.38)+Math.cos(time*.0005+index)*10;
+				context.font='72px "Segoe UI Historic", "Noto Sans Arabic", serif';
+				for(let depth=5;depth>0;depth--){context.fillStyle=`rgba(12,40,34,${.14+depth*.035})`;context.fillText(glyphs[index],x+depth*2,y+depth*2);}
+				context.fillStyle=index%2?'#e5b968':'#f6f1e5';context.fillText(glyphs[index],x,y);
+			}
+			if(!stopAnimation)requestAnimationFrame(drawFallback);
+		}
+		function animate(time){
+			if(renderer&&scene&&camera){
+				letterGroup.rotation.y=Math.sin(time*.00022)*.16;
+				letterGroup.rotation.x=Math.cos(time*.00019)*.045;
+				for(const sprite of letterGroup.children){if(sprite.isSprite)sprite.position.y+=Math.sin(time*.0007+sprite.userData.phase)*.0008;}
+				ringGroup.rotation.x=time*.00008;ringGroup.rotation.y=-time*.00011;
+				renderer.render(scene,camera);
+			}
+			if(!stopAnimation)requestAnimationFrame(animate);
+		}
+		function startCanvas(){
+			try{setupThreeScene();resizeCanvas();animate(0);}
+			catch(error){fallbackContext=canvas.getContext('2d');resizeCanvas();drawFallback(0);}
+		}
+		startCanvas();
+		new ResizeObserver(resizeCanvas).observe(canvas.parentElement);
+		reduceMotionQuery.addEventListener('change',event=>{
+			if(!body.classList.contains('reduce-motion')){
+				stopAnimation=event.matches;
+				if(!stopAnimation){if(renderer)requestAnimationFrame(animate);else requestAnimationFrame(drawFallback);}
+			}
+		});
+		motionButton.addEventListener('click',()=>{
+			stopAnimation=body.classList.contains('reduce-motion');
+			if(!stopAnimation){if(renderer)requestAnimationFrame(animate);else requestAnimationFrame(drawFallback);}
+		});
+	</script>
+	<script src="assistant-site-data.js"></script>
+	<script src="assistant-site-about-data.js"></script>
+	<script src="assistant-site.js"></script>
+</body>
+</html>

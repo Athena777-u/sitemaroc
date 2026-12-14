@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#123c35">
+	<meta name="description" content="Explorez les 12 régions du Maroc et découvrez un plat emblématique de chacune.">
+	<title>Saveurs du Maroc — Une région, un plat</title>
+	<link rel="stylesheet" href="assistant-site.css">
+	<style>
+		:root{--green:#123c35;--green-light:#1d6251;--red:#c84335;--gold:#e5b968;--cream:#f7f3e9;--ink:#172a27;--muted:#66736d;--shadow:0 18px 48px #163c3020}
+		*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+		header{position:sticky;top:0;z-index:5;background:#f7f3e9ed;backdrop-filter:blur(14px);border-bottom:1px solid #163c3012}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.04em}.brand-mark{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:var(--gold);font-size:1.2rem}.brand span:last-child{color:var(--red)}nav{display:flex;gap:24px;align-items:center;font-size:.9rem;font-weight:700}nav a:hover,nav a:focus-visible{color:var(--red)}.nav-cta{padding:9px 15px;border:1px solid #123c3540;border-radius:99px}
+		.hero{background:var(--green);color:white;padding:65px 0 72px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff20;border-radius:50%;right:5%;top:-180px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff06}.hero-content{position:relative;z-index:1}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:.73rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.eyebrow:before{content:"";width:28px;height:2px;background:var(--gold)}h1{font-size:clamp(2.7rem,6vw,5.2rem);line-height:1;letter-spacing:-.065em;margin:19px 0}.hero p{max-width:640px;margin:0;color:#dce7df;font-size:1.05rem}
+		.explorer{padding:55px 0 72px}.section-intro{margin-bottom:26px}.section-label{color:var(--red);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.72rem}.section-intro h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.08;letter-spacing:-.05em;margin:9px 0}.section-intro p{color:var(--muted);margin:0;max-width:700px}
+		.explorer-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:24px;align-items:stretch}.map-panel,.dish-card{background:#fff;border-radius:8px;box-shadow:var(--shadow)}.map-panel{padding:24px;display:flex;flex-direction:column;align-items:center}.map-title{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px}.map-title h3{margin:0;color:var(--green);font-size:1rem}.map-title span{font-size:.75rem;color:var(--muted)}.map-svg{width:min(100%,410px);height:auto;max-height:590px;margin:12px auto 0;overflow:visible}.region{fill:#dce7d8;stroke:#fff;stroke-width:2.2;stroke-linejoin:round;cursor:pointer;transition:fill .18s,filter .18s}.region:nth-of-type(even){fill:#e9dfc9}.region:hover,.region:focus-visible{fill:#e5b968;filter:drop-shadow(0 3px 4px #123c3540);outline:none}.region[aria-pressed="true"]{fill:#1d6251}.map-label{font-family:inherit;font-size:9px;font-weight:750;fill:#24463e;stroke:#fff;stroke-width:2.5px;stroke-linejoin:round;paint-order:stroke;text-anchor:middle;pointer-events:none}.map-label.small{font-size:7px}.map-hint{margin:5px 0 0;color:var(--muted);font-size:.78rem;text-align:center}.map-hint a{color:var(--green);font-weight:750;text-decoration:underline;text-underline-offset:2px}.dish-card{padding:30px;display:flex;flex-direction:column;justify-content:center;min-height:500px;position:relative;overflow:hidden}.dish-card:after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;border:1px solid #e5b96845;right:-80px;top:-85px;box-shadow:0 0 0 25px #e5b96812,0 0 0 50px #e5b9680a;pointer-events:none}.dish-photo{position:relative;z-index:1;margin:-30px -30px 24px}.dish-photo img{display:block;width:100%;height:230px;object-fit:cover;background:#e8e2d3}.dish-photo figcaption{padding:7px 13px;background:#f7f3e9;color:var(--muted);font-size:.72rem}.dish-photo a{color:var(--green);font-weight:750;text-decoration:underline;text-underline-offset:2px}.dish-region{color:var(--red);font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.dish-card h2{color:var(--green);font-size:clamp(1.9rem,3vw,2.6rem);line-height:1.08;letter-spacing:-.045em;margin:8px 0 14px}.dish-card p{color:var(--muted);margin:0 0 18px}.dish-detail{padding-top:17px;border-top:1px solid #123c3520;font-size:.9rem}.dish-detail strong{color:var(--green)}.dish-tag{align-self:flex-start;margin-top:24px;border-radius:99px;background:#f3efe6;padding:7px 12px;color:var(--green);font-size:.75rem;font-weight:750}
+		.note{margin:20px 0 0;color:var(--muted);font-size:.82rem}.note strong{color:var(--green)}footer{background:#0d2f2a;color:#c6d3cc;padding:23px 0;font-size:.82rem}.footer-inner{display:flex;justify-content:space-between;gap:15px;align-items:center}.footer-brand{font-weight:850;color:white}.footer-brand span{color:var(--gold)}
+		@media(max-width:780px){.explorer-grid{grid-template-columns:1fr}.map-svg{max-height:520px}.dish-card{min-height:360px}.hero{padding:54px 0}.explorer{padding:42px 0 55px}}
+		@media(max-width:560px){.wrap{width:min(100% - 30px,1160px)}.nav{height:66px}nav{gap:10px;font-size:.79rem}.nav-cta{padding:7px 10px}.brand{font-size:.9rem}.brand-mark{width:33px;height:33px}.hero{padding:48px 0 53px}.map-panel{padding:16px 10px}.map-title{padding:0 8px;align-items:flex-start;flex-direction:column;gap:2px}.map-svg{width:100%}.dish-card{padding:24px;min-height:340px}.footer-inner{align-items:flex-start;flex-direction:column}}
+		@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+	</style>
+</head>
+<body>
+	<header>
+		<div class="wrap nav">
+			<a class="brand" href="index.html" aria-label="Maroc 2030, accueil"><span class="brand-mark">✳</span><span>MAROC <span>2030</span></span></a>
+			<nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="#carte" class="nav-cta">Explorer les saveurs</a><a href="a-propos.html">À propos</a></nav>
+		</div>
+	</header>
+	<main>
+		<section class="hero">
+			<div class="wrap hero-content">
+				<div class="eyebrow">Cuisine · Traditions · Terroirs</div>
+				<h1>Le Maroc se goûte<br>région par région.</h1>
+				<p>Choisissez une région sur la carte pour découvrir un plat qui raconte ses produits, ses traditions et son identité culinaire.</p>
+			</div>
+		</section>
+		<section class="explorer" id="carte" aria-labelledby="explorer-title">
+			<div class="wrap">
+				<div class="section-intro"><div class="section-label">La carte des saveurs</div><h2 id="explorer-title">Une région, un plat emblématique</h2><p>Cliquez sur une région ou sélectionnez-la au clavier. La fiche du plat s’actualise à côté de la carte.</p></div>
+				<div class="explorer-grid">
+					<div class="map-panel">
+						<div class="map-title"><h3>Les 12 régions du Maroc</h3><span>Limites régionales réelles · Sélectionnez une zone</span></div>
+						<svg class="map-svg" viewBox="0 0 449 606" role="group" aria-label="Carte interactive des limites administratives des régions du Maroc">
+							<path class="region" id="region-laayoune" d="M 154.4 310.4 L 153.3 308.0 L 145.6 312.8 L 123.9 317.8 L 117.5 327.6 L 106.8 364.2 L 91.0 375.9 L 83.4 385.2 L 74.2 418.8 L 73.2 444.4 L 82.6 452.2 L 93.8 449.7 L 103.8 453.2 L 118.6 448.0 L 131.8 453.5 L 147.7 453.4 L 147.7 392.1 L 234.4 392.0 L 234.4 348.9 L 229.0 347.1 L 218.2 336.1 L 211.6 338.8 L 203.3 328.9 L 200.1 329.8 L 193.3 323.3 L 168.8 326.0 L 161.1 323.4 L 154.4 310.4 Z" role="button" tabindex="0" aria-label="Laâyoune-Sakia El Hamra" aria-pressed="false" data-key="laayoune"/>
+							<path class="region" id="region-tanger" d="M 297.4 50.0 L 309.3 52.7 L 309.5 60.1 L 314.4 60.6 L 318.6 67.7 L 322.4 68.5 L 324.9 65.9 L 325.0 60.0 L 329.2 57.6 L 335.2 56.0 L 336.9 60.7 L 344.4 62.7 L 349.3 57.4 L 352.0 59.8 L 360.2 55.1 L 360.9 43.4 L 357.6 40.1 L 346.5 44.5 L 335.4 41.0 L 323.4 29.1 L 319.3 15.0 L 305.6 20.1 L 297.4 50.0 Z" role="button" tabindex="0" aria-label="Tanger-Tétouan-Al Hoceïma" aria-pressed="false" data-key="tanger"/>
+							<path class="region" id="region-oriental" d="M 360.4 54.3 L 366.0 56.0 L 366.3 61.4 L 361.6 64.5 L 360.0 75.2 L 357.9 76.6 L 360.5 80.1 L 360.3 87.8 L 356.8 98.1 L 352.5 100.8 L 352.9 104.7 L 359.9 106.6 L 360.9 101.1 L 368.9 91.6 L 373.9 96.5 L 380.6 97.0 L 375.0 106.4 L 384.4 118.5 L 372.9 123.8 L 366.8 121.9 L 364.0 125.0 L 355.3 139.7 L 360.6 154.3 L 366.6 156.5 L 365.7 159.9 L 376.7 157.3 L 374.7 165.1 L 376.7 171.2 L 378.8 170.1 L 375.2 174.9 L 386.4 171.9 L 383.5 163.0 L 385.0 159.8 L 407.3 157.1 L 429.8 159.8 L 425.9 157.7 L 427.2 151.6 L 433.7 144.4 L 423.8 135.9 L 419.6 127.7 L 421.5 123.4 L 416.3 115.3 L 418.3 103.0 L 414.5 99.4 L 416.9 84.0 L 413.4 73.1 L 415.9 69.4 L 411.5 64.6 L 414.5 59.8 L 400.1 45.6 L 391.5 46.8 L 385.5 42.0 L 388.3 45.9 L 384.8 45.0 L 382.7 33.4 L 379.6 39.4 L 373.0 43.0 L 362.2 39.6 L 360.3 42.5 L 360.4 54.3 Z" role="button" tabindex="0" aria-label="L’Oriental" aria-pressed="false" data-key="oriental"/>
+							<path class="region" id="region-draa" d="M 355.3 140.9 L 350.1 140.7 L 343.3 130.5 L 335.7 129.4 L 334.2 122.3 L 329.0 123.5 L 321.6 133.4 L 320.5 144.5 L 315.8 146.8 L 318.1 155.8 L 307.8 159.0 L 306.6 164.7 L 308.5 169.5 L 304.2 173.9 L 285.5 184.2 L 284.7 188.8 L 277.5 189.2 L 272.9 185.8 L 258.4 197.2 L 258.6 207.3 L 261.3 207.3 L 259.3 211.9 L 262.9 212.3 L 264.3 219.4 L 259.9 223.0 L 262.7 229.4 L 261.5 232.0 L 268.1 232.9 L 269.9 236.1 L 273.6 225.7 L 280.8 227.4 L 281.3 222.7 L 286.6 222.5 L 290.4 228.0 L 288.4 231.3 L 291.3 239.1 L 294.5 238.9 L 292.5 241.1 L 292.1 256.6 L 308.9 254.7 L 310.2 258.4 L 315.0 259.9 L 322.3 243.9 L 347.4 220.0 L 364.4 215.0 L 364.6 207.7 L 367.8 201.5 L 365.1 195.6 L 365.0 198.9 L 363.5 195.4 L 361.5 198.1 L 361.3 190.9 L 364.9 187.1 L 364.4 178.0 L 375.2 174.9 L 378.8 170.1 L 376.7 171.2 L 374.7 165.1 L 376.7 157.3 L 365.7 159.9 L 366.6 156.5 L 360.6 154.3 L 355.3 140.9 Z" role="button" tabindex="0" aria-label="Drâa-Tafilalet" aria-pressed="false" data-key="draa"/>
+							<path class="region" id="region-souss" d="M 258.7 196.9 L 256.3 195.7 L 251.3 205.5 L 234.5 205.8 L 232.4 209.2 L 230.2 203.0 L 225.8 208.7 L 219.3 209.6 L 217.0 206.3 L 211.6 206.4 L 207.1 210.0 L 204.4 204.5 L 202.6 216.1 L 207.4 219.4 L 210.0 226.2 L 208.4 236.7 L 199.5 253.8 L 199.7 258.2 L 202.6 256.8 L 202.8 261.4 L 207.2 260.3 L 208.6 262.9 L 211.1 259.6 L 212.7 262.0 L 217.2 258.7 L 220.1 260.8 L 223.5 271.5 L 221.3 276.1 L 219.3 275.4 L 220.4 285.8 L 225.7 288.9 L 234.3 304.2 L 234.3 288.9 L 261.6 264.1 L 267.6 263.7 L 273.8 258.2 L 283.9 260.4 L 290.0 258.2 L 293.2 253.5 L 292.5 241.1 L 294.5 238.9 L 291.3 239.1 L 288.4 231.3 L 290.4 228.0 L 286.6 222.5 L 281.3 222.7 L 280.8 227.4 L 273.6 225.7 L 269.9 236.1 L 268.1 232.9 L 261.5 232.0 L 262.7 229.4 L 259.9 223.0 L 264.3 219.4 L 262.9 212.3 L 259.3 211.9 L 261.3 207.3 L 258.6 207.3 L 258.7 196.9 Z" role="button" tabindex="0" aria-label="Souss-Massa" aria-pressed="false" data-key="souss"/>
+							<path class="region" id="region-guelmim" d="M 234.4 348.9 L 234.3 304.2 L 225.7 288.9 L 220.4 285.8 L 219.3 275.4 L 221.3 276.1 L 223.5 271.0 L 218.5 259.1 L 203.7 262.1 L 202.6 256.8 L 199.9 258.8 L 199.5 254.1 L 186.6 276.9 L 171.8 287.8 L 160.6 304.3 L 153.4 308.1 L 161.1 323.4 L 168.8 326.0 L 193.3 323.3 L 200.1 329.8 L 203.3 328.9 L 211.6 338.8 L 218.2 336.1 L 229.0 347.1 L 234.4 348.9 Z" role="button" tabindex="0" aria-label="Guelmim-Oued Noun" aria-pressed="false" data-key="guelmim"/>
+							<path class="region" id="region-casa" d="M 224.2 136.7 L 227.5 144.2 L 234.5 144.6 L 237.2 152.8 L 248.7 145.0 L 251.8 133.1 L 261.4 146.3 L 267.9 146.4 L 274.3 151.9 L 277.7 146.1 L 277.5 128.0 L 282.9 116.9 L 282.2 107.9 L 284.0 105.4 L 278.8 105.4 L 276.2 95.7 L 271.8 95.5 L 238.0 116.2 L 224.2 136.7 Z" role="button" tabindex="0" aria-label="Casablanca-Settat" aria-pressed="false" data-key="casa"/>
+							<path class="region" id="region-marrakech" d="M 272.9 185.8 L 274.2 180.9 L 269.4 175.7 L 277.7 170.8 L 274.7 162.3 L 274.7 151.7 L 267.9 146.4 L 261.4 146.3 L 251.8 133.1 L 248.7 145.0 L 237.2 152.8 L 234.5 144.6 L 227.5 144.2 L 224.2 136.7 L 218.3 143.4 L 219.2 156.3 L 216.8 162.8 L 204.0 186.4 L 204.2 203.4 L 207.8 210.2 L 211.6 206.4 L 225.2 208.9 L 230.2 203.0 L 232.4 209.2 L 234.5 205.8 L 251.3 205.5 L 256.3 195.7 L 259.2 197.1 L 272.9 185.8 Z" role="button" tabindex="0" aria-label="Marrakech-Safi" aria-pressed="true" data-key="marrakech"/>
+							<path class="region" id="region-dakhla" d="M 72.2 442.1 L 48.8 471.0 L 43.6 481.4 L 50.5 471.7 L 51.3 474.8 L 38.6 502.0 L 39.9 506.2 L 36.2 509.7 L 30.9 531.7 L 23.9 535.5 L 18.8 550.6 L 15.0 588.0 L 16.4 590.8 L 19.1 569.4 L 121.7 569.3 L 117.8 515.3 L 121.8 505.1 L 132.9 495.0 L 147.7 488.8 L 147.7 453.4 L 131.8 453.5 L 118.6 448.0 L 103.8 453.2 L 93.8 449.7 L 82.6 452.2 L 72.2 442.1 Z" role="button" tabindex="0" aria-label="Dakhla-Oued Ed-Dahab" aria-pressed="false" data-key="dakhla"/>
+							<path class="region" id="region-rabat" d="M 297.4 50.0 L 297.3 56.2 L 295.8 55.1 L 282.3 87.0 L 274.4 94.4 L 278.8 105.4 L 284.0 105.4 L 282.2 107.9 L 283.0 117.5 L 289.7 120.4 L 293.7 116.3 L 294.6 107.7 L 301.9 114.4 L 309.6 113.4 L 308.3 107.4 L 311.1 96.2 L 306.8 83.5 L 309.1 80.0 L 311.4 83.5 L 317.5 82.4 L 318.8 78.4 L 316.0 73.8 L 321.5 68.4 L 314.4 60.6 L 309.1 59.5 L 309.3 52.7 L 297.4 50.0 Z" role="button" tabindex="0" aria-label="Rabat-Salé-Kénitra" aria-pressed="false" data-key="rabat"/>
+							<path class="region" id="region-fes" d="M 321.5 68.4 L 316.0 73.8 L 318.8 78.4 L 317.5 82.4 L 311.4 83.5 L 309.1 80.0 L 306.8 84.1 L 311.1 96.2 L 308.3 107.4 L 316.6 113.7 L 318.1 119.8 L 322.4 119.6 L 322.6 131.3 L 329.3 123.3 L 334.2 122.3 L 335.7 129.4 L 343.3 130.5 L 350.1 140.7 L 354.2 141.2 L 366.0 122.5 L 372.9 123.8 L 384.1 119.3 L 375.0 106.4 L 380.6 97.0 L 373.9 96.5 L 368.3 91.5 L 359.4 103.5 L 359.9 106.6 L 352.9 104.7 L 352.5 100.8 L 356.8 98.1 L 360.3 87.8 L 360.5 80.1 L 357.9 76.6 L 360.0 75.2 L 361.7 64.4 L 366.3 61.4 L 366.0 56.0 L 360.4 54.3 L 352.0 59.8 L 349.3 57.4 L 344.4 62.7 L 332.7 56.4 L 325.7 59.2 L 324.6 66.8 L 321.5 68.4 Z" role="button" tabindex="0" aria-label="Fès-Meknès" aria-pressed="false" data-key="fes"/>
+							<path class="region" id="region-beni" d="M 323.1 131.0 L 321.2 122.9 L 322.4 119.6 L 318.1 119.8 L 316.6 113.7 L 309.3 108.2 L 308.2 114.4 L 298.4 113.0 L 298.6 109.4 L 294.6 107.7 L 293.7 116.3 L 289.9 120.4 L 281.6 117.7 L 277.5 128.0 L 277.7 146.1 L 274.3 151.9 L 277.7 170.8 L 269.4 175.0 L 274.2 180.9 L 272.9 185.8 L 277.5 189.2 L 284.7 188.8 L 285.5 184.2 L 308.5 169.5 L 307.3 160.0 L 312.1 155.9 L 318.1 155.8 L 315.8 146.8 L 320.5 144.5 L 323.1 131.0 Z" role="button" tabindex="0" aria-label="Béni Mellal-Khénifra" aria-pressed="false" data-key="beni"/>
+							<g aria-hidden="true">
+								<text class="map-label small" x="325" y="44">Tanger-Tétouan</text><text class="map-label" x="390" y="106">Oriental</text>
+								<text class="map-label small" x="343" y="97">Fès-Meknès</text><text class="map-label small" x="298" y="86">Rabat-Salé</text>
+								<text class="map-label small" x="258" y="126">Casa-Settat</text><text class="map-label small" x="296" y="147">Béni Mellal</text>
+								<text class="map-label small" x="320" y="194">Drâa-Tafilalet</text><text class="map-label small" x="240" y="175">Marrakech-Safi</text>
+								<text class="map-label" x="243" y="243">Souss-Massa</text><text class="map-label small" x="201" y="303">Guelmim-Oued Noun</text>
+								<text class="map-label small" x="147" y="380">Laâyoune-Sakia El Hamra</text><text class="map-label" x="83" y="511">Dakhla</text>
+							</g>
+						</svg>
+						<p class="map-hint">Astuce : utilisez Tab puis Entrée ou Espace pour parcourir la carte.</p>
+						<p class="map-hint">Limites régionales : <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">geoBoundaries · OpenStreetMap</a>.</p>
+					</div>
+					<article class="dish-card" id="dish-card" aria-live="polite" aria-atomic="true">
+						<figure class="dish-photo"><img id="dish-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Tangia_in_Marrakech_01.jpg/960px-Tangia_in_Marrakech_01.jpg" alt="Tanjia marrakchia préparée à Marrakech" loading="lazy"><figcaption>Photo : <span id="dish-photo-credit">Adam Harangozó · CC BY-SA 4.0</span> · <a id="dish-photo-source" href="https://commons.wikimedia.org/wiki/File:Tangia_in_Marrakech_01.jpg" target="_blank" rel="noopener noreferrer">Source et licence</a></figcaption></figure>
+						<div class="dish-region" id="dish-region">Marrakech-Safi</div>
+						<h2 id="dish-name">Tanjia marrakchia</h2>
+						<p id="dish-description">Plat emblématique de Marrakech, la tanjia est une préparation de viande longuement mijotée avec du citron confit, de l’ail, du cumin et du safran. Sa cuisson lente lui donne une texture tendre et des arômes profonds.</p>
+						<div class="dish-detail"><strong>À découvrir :</strong> <span id="dish-detail">la cuisson traditionnelle dans une jarre en terre cuite, au rythme des fours de la médina.</span></div>
+						<span class="dish-tag" id="dish-tag">Mijoté · Cuisine de médina</span>
+					</article>
+				</div>
+				<p class="note"><strong>À noter :</strong> ces plats sont des exemples emblématiques, et non des spécialités exclusives. Les recettes et traditions se partagent et varient d’une ville, d’une famille et d’une saison à l’autre.</p>
+			</div>
+		</section>
+	</main>
+	<footer><div class="wrap footer-inner"><div class="footer-brand">MAROC <span>2030</span> · Un héritage, un avenir</div><a href="index.html">Retour à la page d’accueil ↗</a></div></footer>
+	<script>
+		const dishes={
+			tanger:{region:"Tanger-Tétouan-Al Hoceïma",name:"Tajine de poisson",description:"Sur la côte du nord, le poisson mijote avec des tomates, des herbes fraîches, du citron et des épices. Ce plat met à l’honneur les produits de la mer et les parfums méditerranéens.",detail:"la chermoula, marinade parfumée à la coriandre, au persil, à l’ail et au citron.",tag:"Poisson · Saveurs méditerranéennes"},
+			oriental:{region:"L’Oriental",name:"Karan d’Oujda",description:"Cette spécialité populaire à base de farine de pois chiches, d’œufs et d’épices se déguste chaude, souvent glissée dans du pain avec du cumin et un peu de piment.",detail:"sa texture fondante et sa place dans la cuisine de rue d’Oujda.",tag:"Pois chiches · Cuisine de rue"},
+			fes:{region:"Fès-Meknès",name:"Pastilla au pigeon",description:"La pastilla fassie marie une farce délicate de pigeon ou de volaille, des amandes et des épices, enveloppée dans de fines feuilles croustillantes. Le sucré et le salé s’y répondent avec subtilité.",detail:"le pliage minutieux des feuilles et l’équilibre entre cannelle, amandes et farce.",tag:"Feuilleté · Sucré-salé"},
+			rabat:{region:"Rabat-Salé-Kénitra",name:"Couscous aux sept légumes",description:"Plat de partage du vendredi, le couscous rassemble une semoule légère, des légumes de saison et un bouillon parfumé. Il reflète une tradition familiale présente dans toute la région.",detail:"la semoule roulée et travaillée à la main, puis cuite doucement à la vapeur.",tag:"Semoule · Plat de partage"},
+			casa:{region:"Casablanca-Settat",name:"Tajine de kefta aux œufs",description:"Des boulettes de viande épicées mijotent dans une sauce tomate relevée, puis accueillent des œufs en fin de cuisson. Simple et généreux, ce tajine est apprécié dans les tables familiales et les restaurants populaires.",detail:"la cuisson des œufs directement dans la sauce, juste avant de servir.",tag:"Tajine · Cuisine familiale"},
+			beni:{region:"Béni Mellal-Khénifra",name:"Tajine de viande aux pruneaux",description:"La viande mijote lentement avec des épices jusqu’à devenir tendre, puis s’accompagne de pruneaux fondants et parfois d’amandes. Une recette festive où se rencontrent douceur et notes épicées.",detail:"le contraste entre la sauce doucement épicée et les pruneaux caramélisés.",tag:"Mijoté · Sucré-salé"},
+			draa:{region:"Drâa-Tafilalet",name:"Madfouna de Rissani",description:"Surnommée parfois « pizza berbère », la madfouna est un pain farci de viande, d’oignons, d’herbes et d’épices, cuit dans un four traditionnel. Elle est associée aux oasis et aux routes du Tafilalet.",detail:"la pâte refermée sur une farce parfumée, puis cuite jusqu’à obtenir une croûte dorée.",tag:"Pain farci · Cuisine d’oasis"},
+			marrakech:{region:"Marrakech-Safi",name:"Tanjia marrakchia",description:"Plat emblématique de Marrakech, la tanjia est une préparation de viande longuement mijotée avec du citron confit, de l’ail, du cumin et du safran. Sa cuisson lente lui donne une texture tendre et des arômes profonds.",detail:"la cuisson traditionnelle dans une jarre en terre cuite, au rythme des fours de la médina.",tag:"Mijoté · Cuisine de médina"},
+			souss:{region:"Souss-Massa",name:"Amlou",description:"Cette préparation onctueuse associe amandes grillées, huile d’argan alimentaire et miel. Servie au petit-déjeuner ou au goûter avec du pain, elle met en valeur des produits emblématiques du Souss.",detail:"l’huile d’argan alimentaire, extraite des noix de l’arganier de la région.",tag:"Amandes · Terroir du Souss"},
+			guelmim:{region:"Guelmim-Oued Noun",name:"Couscous au leben",description:"Dans le sud, le couscous s’accompagne selon les habitudes locales de légumes, de viande et parfois de leben, lait fermenté qui apporte une note fraîche et acidulée.",detail:"les variantes familiales qui changent au fil des saisons et des produits disponibles.",tag:"Couscous · Tradition du Sud"},
+			laayoune:{region:"Laâyoune-Sakia El Hamra",name:"Marou (riz sahraoui)",description:"Le marou est un plat sahraoui de riz souvent préparé avec de la viande et des épices. Nourrissant et convivial, il occupe une place appréciée dans les repas partagés du Sud.",detail:"son service généreux, au centre de la table, pour être partagé.",tag:"Riz · Cuisine sahraouie"},
+			dakhla:{region:"Dakhla-Oued Ed-Dahab",name:"Poisson grillé de Dakhla",description:"Entourée par l’Atlantique et la lagune, Dakhla est réputée pour ses produits de la mer. Le poisson frais, grillé simplement et relevé d’épices ou de chermoula, en est une expression emblématique.",detail:"la fraîcheur des produits de la pêche locale, préparés sans masquer leur goût.",tag:"Poisson · Littoral atlantique"}
+		};
+		const dishPhotos={
+			fish:{src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Tagine_au_poisson.jpeg/960px-Tagine_au_poisson.jpeg",alt:"Tajine marocain de poisson avec légumes",credit:"Hamza MACHMOUME · CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Tagine_au_poisson.jpeg"},
+			pastilla:{src:"https://upload.wikimedia.org/wikipedia/commons/f/f5/Fish_pastilla%2C_Beni_Mellal%2C_Morocco.jpg",alt:"Pastilla marocaine au poisson",credit:"Vassia Atanassova - Spiritia · CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Fish_pastilla,_Beni_Mellal,_Morocco.jpg"},
+			couscous:{src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Moroccan_cuscus%2C_from_Casablanca%2C_September_2018.jpg/960px-Moroccan_cuscus%2C_from_Casablanca%2C_September_2018.jpg",alt:"Couscous marocain préparé à Casablanca",credit:"Lmmima · CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Moroccan_cuscus,_from_Casablanca,_September_2018.jpg"},
+			tagine:{src:"https://upload.wikimedia.org/wikipedia/commons/6/6d/Moroccan_food_tagine.jpg",alt:"Tajine marocain traditionnel",credit:"Kim sosita · CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Moroccan_food_tagine.jpg"},
+			kefta:{src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Tajine_kefta_%288348397161%29.jpg/960px-Tajine_kefta_%288348397161%29.jpg",alt:"Tajine marocain de kefta",credit:"Mzximvs VdB · CC BY-SA 2.0",source:"https://commons.wikimedia.org/wiki/File:Tajine_kefta_(8348397161).jpg"},
+			tanjia:{src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Tangia_in_Marrakech_01.jpg/960px-Tangia_in_Marrakech_01.jpg",alt:"Tanjia marrakchia préparée à Marrakech",credit:"Adam Harangozó · CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Tangia_in_Marrakech_01.jpg"},
+			amlou:{src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Makers_of_Amlu.jpg/960px-Makers_of_Amlu.jpg",alt:"Préparation traditionnelle d’amlou au Maroc",credit:"مصطفى ملو · CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Makers_of_Amlu.jpg"},
+			kaja:{src:"https://upload.wikimedia.org/wikipedia/commons/e/ed/Kaja1.jpg",alt:"Plat sahraoui traditionnel en illustration du marou",credit:"Bonetti · CC BY-SA 3.0",source:"https://commons.wikimedia.org/wiki/File:Kaja1.jpg"},
+			octopus:{src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Octopus_Tagine.jpg/960px-Octopus_Tagine.jpg",alt:"Tajine marocain de poulpe",credit:"Anass Sedrati · CC BY-SA 4.0",source:"https://commons.wikimedia.org/wiki/File:Octopus_Tagine.jpg"}
+		};
+		const photoByRegion={tanger:"fish",oriental:"tagine",fes:"pastilla",rabat:"couscous",casa:"kefta",beni:"tagine",draa:"pastilla",marrakech:"tanjia",souss:"amlou",guelmim:"couscous",laayoune:"kaja",dakhla:"octopus"};
+		const regions=document.querySelectorAll(".region");
+		const fields={region:document.querySelector("#dish-region"),name:document.querySelector("#dish-name"),description:document.querySelector("#dish-description"),detail:document.querySelector("#dish-detail"),tag:document.querySelector("#dish-tag")};
+		const dishPhoto=document.querySelector("#dish-photo");
+		const dishPhotoSource=document.querySelector("#dish-photo-source");
+		function selectRegion(region){
+			const dish=dishes[region.dataset.key];
+			if(!dish)return;
+			regions.forEach(item=>item.setAttribute("aria-pressed",String(item===region)));
+			Object.keys(fields).forEach(key=>{fields[key].textContent=dish[key]});
+			const photo=dishPhotos[photoByRegion[region.dataset.key]];
+			dishPhoto.src=photo.src;
+			dishPhoto.alt=photo.alt;
+			document.querySelector("#dish-photo-credit").textContent=photo.credit;
+			dishPhotoSource.href=photo.source;
+		}
+		regions.forEach(region=>{
+			region.addEventListener("click",()=>selectRegion(region));
+			region.addEventListener("keydown",event=>{
+				if(event.key==="Enter"||event.key===" "){event.preventDefault();selectRegion(region)}
+			});
+		});
+	</script>
+	<script src="assistant-site-data.js"></script>
+	<script src="assistant-site-about-data.js"></script>
+	<script src="assistant-site.js"></script>
+</body>
+</html>

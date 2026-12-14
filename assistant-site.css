@@ -1,0 +1,36 @@
+.site-assistant{position:fixed;right:22px;bottom:22px;z-index:1000;color:#172a27;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.45}
+.site-assistant *{box-sizing:border-box}
+.site-assistant button,.site-assistant input{font:inherit}
+.site-assistant__toggle{display:flex;align-items:center;gap:9px;padding:12px 17px;border:0;border-radius:999px;background:#123c35;color:#fff;box-shadow:0 8px 26px #102f2a40;font-weight:800;cursor:pointer}
+.site-assistant__toggle:hover{background:#1d6251}
+.site-assistant__symbol{display:grid;width:22px;height:22px;place-items:center;border-radius:50%;background:#e5b968;color:#123c35;font-size:1rem}
+.site-assistant__panel{position:absolute;right:0;bottom:64px;display:flex;width:min(390px,calc(100vw - 28px));height:min(570px,calc(100vh - 105px));flex-direction:column;overflow:hidden;border:1px solid #123c3525;border-radius:12px;background:#fff;box-shadow:0 22px 65px #102f2a35}
+.site-assistant__panel[hidden]{display:none}
+.site-assistant__header{position:static;z-index:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;border:0;border-radius:0;background:#123c35;color:#fff;backdrop-filter:none}
+.site-assistant__heading{margin:0;font-size:1rem;font-weight:850}
+.site-assistant__subheading{margin:2px 0 0;color:#d7e2db;font-size:.75rem}
+.site-assistant__close{display:grid;width:34px;height:34px;flex:none;place-items:center;border:1px solid #ffffff70;border-radius:50%;background:transparent;color:#fff;font-size:1.2rem;cursor:pointer}
+.site-assistant__close:hover{background:#ffffff1a}
+.site-assistant__privacy{margin:0;padding:10px 16px;border-bottom:1px solid #123c3515;background:#f7f3e9;color:#52635b;font-size:.74rem}
+.site-assistant__messages{display:flex;min-height:0;flex:1;flex-direction:column;gap:12px;overflow:auto;padding:16px}
+.site-assistant__message{max-width:94%;padding:11px 13px;border-radius:12px;background:#f3f1eb;font-size:.87rem;overflow-wrap:anywhere}
+.site-assistant__message--user{align-self:flex-end;background:#123c35;color:#fff}
+.site-assistant__message p{margin:0}
+.site-assistant__message p+p{margin-top:8px}
+.site-assistant__results{display:grid;gap:9px;margin-top:10px}
+.site-assistant__result{padding:10px 11px;border-left:3px solid #e5b968;border-radius:4px;background:#fff}
+.site-assistant__result h3{margin:0 0 5px;color:#123c35;font-size:.81rem}
+.site-assistant__result p{margin:0;color:#52635b;font-size:.8rem;line-height:1.5}
+.site-assistant__result a{display:inline-block;margin-top:7px;color:#a9362b;font-size:.75rem;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.site-assistant__suggestions{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 12px}
+.site-assistant__suggestions[hidden]{display:none}
+.site-assistant__suggestion{padding:7px 10px;border:1px solid #123c3540;border-radius:999px;background:#fff;color:#123c35;font-size:.74rem;font-weight:700;cursor:pointer}
+.site-assistant__suggestion:hover{border-color:#123c35;background:#edf3ef}
+.site-assistant__form{display:flex;gap:8px;padding:12px 14px;border-top:1px solid #123c3518;background:#fff}
+.site-assistant__input{min-width:0;flex:1;padding:10px 12px;border:1px solid #123c3540;border-radius:7px;background:#fff;color:#172a27;font-size:.85rem}
+.site-assistant__input:focus-visible,.site-assistant button:focus-visible{outline:3px solid #d34736;outline-offset:2px}
+.site-assistant__send{padding:9px 13px;border:0;border-radius:7px;background:#c84335;color:#fff;font-size:.82rem;font-weight:800;cursor:pointer}
+.site-assistant__send:hover{background:#a9362b}
+.site-assistant .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:600px){.site-assistant{right:12px;bottom:12px}.site-assistant__panel{right:0;bottom:60px;width:calc(100vw - 24px);height:min(620px,calc(100dvh - 92px))}.site-assistant__toggle{padding:11px 14px}}
+@media(prefers-reduced-motion:reduce){.site-assistant *{scroll-behavior:auto!important;transition:none!important}}

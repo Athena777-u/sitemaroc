@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#123c35">
+	<meta name="description" content="Explorez les styles musicaux du Maroc, leurs régions, leurs instruments et des ressources pour les écouter.">
+	<title>Musique marocaine — Styles, régions et écoutes</title>
+	<link rel="stylesheet" href="assistant-site.css">
+	<style>
+		:root{--green:#123c35;--green-light:#1d6251;--red:#c84335;--gold:#e5b968;--cream:#f7f3e9;--ink:#172a27;--muted:#66736d;--shadow:0 18px 48px #163c3020;--scale:1}
+		*{box-sizing:border-box}
+		html{font-size:calc(100% * var(--scale));scroll-behavior:smooth;scroll-padding-top:82px}
+		body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+		a{color:inherit;text-decoration:none}
+		button,input,select{font:inherit}
+		:focus-visible{outline:3px solid #c84335;outline-offset:3px}
+		.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+		.skip-link{position:absolute;left:12px;top:-60px;z-index:20;padding:10px 15px;background:#fff;color:var(--green);font-weight:800}
+		.skip-link:focus{top:12px}
+		header{position:sticky;top:0;z-index:10;background:#f7f3e9ed;backdrop-filter:blur(14px);border-bottom:1px solid #163c3012}
+		.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+		.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.04em;font-size:1.08rem}
+		.brand-mark{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:var(--gold);font-size:1.18rem}
+		.brand span:last-child{color:var(--red)}
+		nav{display:flex;align-items:center;gap:20px;font-size:.89rem;font-weight:650}
+		nav a:hover,nav a:focus-visible{color:var(--red)}
+		.nav-cta{padding:10px 16px;border:1px solid #123c3540;border-radius:99px}
+		.menu-btn{display:none;border:0;background:transparent;color:var(--green);font-size:1.6rem;cursor:pointer}
+		.access-tools{border-bottom:1px solid #163c3012;background:#e9e2d2}
+		.tools-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+		.tools-label{font-weight:800;font-size:.78rem;color:var(--green)}
+		.tool-buttons{display:flex;flex-wrap:wrap;gap:7px}
+		.tool-buttons button{border:1px solid #123c3560;background:#fff;color:var(--ink);border-radius:4px;padding:7px 10px;font:inherit;font-weight:700;font-size:.78rem;cursor:pointer}
+		.tool-buttons button:hover,.tool-buttons button[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+		.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+		.hero{position:relative;overflow:hidden;background:var(--green);color:#fff;min-height:570px;display:flex;align-items:center}
+		.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b2825f2 0%,#0b2825c9 48%,#0b282550 100%),url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=2000&q=85') center 43%/cover}
+		.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff20;border-radius:50%;right:7%;top:13%;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff06}
+		.hero-content{position:relative;z-index:1;max-width:760px;padding:90px 0}
+		.eyebrow{display:flex;gap:11px;align-items:center;color:var(--gold);font-size:.73rem;font-weight:800;text-transform:uppercase;letter-spacing:.16em}
+		.eyebrow:before{content:"";width:28px;height:2px;background:var(--gold)}
+		h1,h2,h3,p{margin-top:0}
+		h1{margin:23px 0;font-size:clamp(3rem,7vw,6.6rem);line-height:.98;letter-spacing:-.065em}
+		.hero p{max-width:610px;margin:0;color:#e4e9e5;font-size:1.12rem}
+		.intro{padding:68px 0 58px}
+		.intro-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:center}
+		.section-label{color:var(--red);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.72rem}
+		.intro h2,.section-heading h2{font-size:clamp(2rem,4vw,3.55rem);line-height:1.07;letter-spacing:-.05em;margin:12px 0 18px}
+		.intro-copy{font-size:1.02rem;color:var(--muted);max-width:650px;margin:0}
+		.catalog{padding:0 0 85px}
+		.section-heading{max-width:780px;margin-bottom:28px}
+		.section-heading h2{margin-bottom:12px}
+		.section-heading p{color:var(--muted);margin:0}
+		.filters{display:grid;grid-template-columns:minmax(230px,1.3fr) minmax(190px,.7fr) auto;gap:12px;align-items:end;padding:18px 0;margin-bottom:22px;border-block:1px solid #123c3520}
+		.filters label{display:grid;gap:6px;color:var(--green);font-weight:750;font-size:.82rem}
+		.filters input,.filters select{width:100%;min-height:44px;padding:9px 11px;border:1px solid #123c3560;border-radius:4px;background:#fff;color:var(--ink)}
+		.filters button{min-height:44px;padding:9px 14px;border:1px solid var(--green);border-radius:4px;background:var(--green);color:#fff;font-weight:750;cursor:pointer}
+		.filters button:hover{background:var(--green-light)}
+		.results{min-height:1.5em;margin:-10px 0 15px;color:var(--muted);font-size:.88rem}
+		.music-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+		.music-card{overflow:hidden;background:#fff;border-radius:5px;box-shadow:var(--shadow);border-top:3px solid var(--green);transition:transform .25s}
+		.music-card:nth-child(3n+2){border-top-color:var(--red)}
+		.music-card:nth-child(3n){border-top-color:var(--gold)}
+		.music-card:hover{transform:translateY(-4px)}
+		.music-card[hidden]{display:none}
+		.music-card figure{margin:0}
+		.music-card img{display:block;width:100%;height:220px;object-fit:cover;background:#e9e2d2}
+		.music-card figcaption{padding:8px 18px 0;color:var(--muted);font-size:.75rem}
+		.card-body{padding:18px 20px 22px}
+		.genre-tag{color:var(--red);font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+		.music-card h3{margin:7px 0 9px;font-size:1.35rem;letter-spacing:-.03em}
+		.music-card p{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+		.detail-line{padding-top:10px;border-top:1px solid #123c3520;color:var(--ink)!important;font-size:.82rem!important}
+		.audio-label{display:block;margin:13px 0 6px;color:var(--green);font-size:.78rem;font-weight:800}
+		audio{display:block;width:100%;height:40px}
+		.audio-note{display:block;margin-top:6px;color:var(--muted);font-size:.74rem;line-height:1.45}
+		.resource-links{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;padding-top:12px;border-top:1px solid #123c3520}
+		.resource-links a{color:var(--red);font-size:.78rem;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+		.no-results{padding:28px 0;color:var(--muted)}
+		.closing{background:#123c35;color:#fff;padding:64px 0}
+		.closing-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+		.closing h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.07;letter-spacing:-.05em;margin:12px 0}
+		.closing p{margin:0;color:#c3d0c8}
+		.featured-track{padding:42px 0;background:#e9e2d2}
+		.featured-track-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+		.featured-track h2{margin:10px 0;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.1}
+		.featured-track p{margin:0;color:var(--muted);font-size:.92rem}
+		.featured-track iframe{display:block;width:100%;height:152px;border:0;border-radius:5px}
+		.featured-link{display:inline-block;margin-top:12px;color:var(--red);font-size:.82rem;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+		.back-top{display:inline-block;margin-top:18px;color:var(--gold);font-weight:750;text-decoration:underline;text-underline-offset:4px}
+		footer{background:#0d2f2a;color:#c6d3cc;padding:26px 0;font-size:.8rem}
+		.footer-inner{display:flex;justify-content:space-between;gap:15px;align-items:center}
+		.footer-brand{font-weight:850;color:#fff}
+		.footer-brand span{color:var(--gold)}
+		.high-contrast{--cream:#000;--ink:#fff;--muted:#fff;--green:#000;--red:#ff5548;--gold:#ffec00;background:#000;color:#fff}
+		.high-contrast header,.high-contrast .access-tools,.high-contrast .music-card{background:#000;color:#fff;border-color:#ffec00}
+		.high-contrast nav a,.high-contrast .brand,.high-contrast .intro h2,.high-contrast .section-heading h2,.high-contrast .music-card h3,.high-contrast .tools-label,.high-contrast footer{color:#ffec00}
+		.high-contrast .filters input,.high-contrast .filters select,.high-contrast .tool-buttons button{background:#000;color:#fff;border-color:#ffec00}
+		.high-contrast .tool-buttons button[aria-pressed="true"]{background:#ffec00;color:#000}
+		.high-contrast .hero{background-image:linear-gradient(90deg,#000 0%,#000e 60%,#0009 100%),url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=2000&q=85')}
+		.high-contrast .closing{background:#000;border-block:2px solid #ffec00}
+		.reduce-motion,.reduce-motion *,.reduce-motion *::before,.reduce-motion *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+		@media(max-width:900px){nav{gap:14px}.music-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.intro-grid,.closing-inner,.featured-track-grid{grid-template-columns:1fr;gap:25px}}
+		@media(max-width:600px){.wrap{width:min(100% - 32px,1160px)}.nav{height:66px}.menu-btn{display:block}nav{display:none;position:absolute;top:66px;left:0;right:0;padding:16px;background:var(--cream);border-bottom:1px solid #163c3012;flex-direction:column;align-items:stretch;gap:4px}nav.open{display:flex}nav a{padding:10px 12px}.nav-cta{text-align:center}.tools-inner{align-items:flex-start;flex-direction:column}.hero{min-height:510px}.hero:after{right:-220px}.hero-content{padding:72px 0}.hero p{font-size:1rem}.intro{padding:50px 0}.catalog{padding-bottom:60px}.filters{grid-template-columns:1fr}.music-grid{grid-template-columns:1fr}.music-card img{height:230px}.closing{padding:52px 0}.featured-track{padding:34px 0}.footer-inner{align-items:flex-start;flex-direction:column}}
+		@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+	</style>
+</head>
+<body>
+	<a class="skip-link" href="#contenu">Aller au contenu principal</a>
+	<header>
+		<div class="wrap nav">
+			<a class="brand" href="index.html#accueil" aria-label="Maroc 2030, retour à l’accueil"><span class="brand-mark">✳</span><span>MAROC <span>2030</span></span></a>
+			<button class="menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+			<nav id="main-nav" aria-label="Navigation principale">
+				<a href="#catalogue">Styles musicaux</a><a href="#gnawa">Gnawa</a><a href="#musique-amazighe">Musique amazighe</a><a href="art-marocain.html">Arts du Maroc</a><a href="ecriture-arabe-amazighe.html">Écritures</a><a href="proverbes-marocains.html">Proverbes</a><a href="a-propos.html">À propos</a><a href="index.html#accueil" class="nav-cta">Accueil</a>
+			</nav>
+		</div>
+	</header>
+	<aside class="access-tools" aria-label="Options d’accessibilité">
+		<div class="wrap tools-inner">
+			<span class="tools-label">Affichage</span>
+			<div class="tool-buttons">
+				<button type="button" id="text-smaller" aria-label="Réduire la taille du texte">A− Texte</button>
+				<button type="button" id="text-larger" aria-label="Agrandir la taille du texte">A+ Texte</button>
+				<button type="button" id="contrast-toggle" aria-pressed="false">Contraste élevé</button>
+				<button type="button" id="motion-toggle" aria-pressed="false">Réduire les animations</button>
+				<button type="button" id="reset-display">Réinitialiser</button>
+			</div>
+			<span class="visually-hidden" id="display-status" aria-live="polite"></span>
+		</div>
+	</aside>
+	<main id="contenu">
+		<section class="hero" aria-labelledby="page-title">
+			<div class="wrap hero-content">
+				<div class="eyebrow">Rythmes, voix et territoires</div>
+				<h1 id="page-title">Musiques du Maroc</h1>
+				<p>Du guembri gnawa aux chants amazighs, des orchestres arabo-andalous aux rythmes populaires : chaque tradition porte une histoire et une région.</p>
+			</div>
+		</section>
+		<section class="intro" aria-labelledby="intro-title">
+			<div class="wrap intro-grid">
+				<div><div class="section-label">Écouter la diversité</div><h2 id="intro-title">Un pays, plusieurs paysages sonores</h2></div>
+				<p class="intro-copy">Les styles musicaux marocains se croisent et se transforment. Les régions, les langues et les contextes de jeu donnent à chacun ses couleurs. Les descriptions ci-dessous sont des repères : les pratiques varient au sein même de chaque tradition.</p>
+			</div>
+		</section>
+		<section class="catalog" id="catalogue" aria-labelledby="catalogue-title">
+			<div class="wrap">
+				<div class="section-heading"><div class="section-label">Repères et écoutes</div><h2 id="catalogue-title">Explorer les styles</h2><p>Recherchez un nom ou filtrez par famille. Les lecteurs MP3 sont fournis lorsqu’une licence de réutilisation est clairement indiquée; les autres liens ouvrent des archives d’écoute externes.</p></div>
+				<form class="filters" role="search" onsubmit="return false">
+					<label for="style-search">Rechercher un style ou une région<input type="search" id="style-search" placeholder="Ex. Gnawa, Souss, Fès"></label>
+					<label for="family-filter">Filtrer par famille<select id="family-filter"><option value="all">Toutes les familles</option><option value="traditionnelle">Traditions régionales</option><option value="urbaine">Répertoires urbains</option><option value="savante">Répertoires savants</option><option value="saharienne">Traditions sahariennes</option></select></label>
+					<button type="button" id="clear-filters">Effacer les filtres</button>
+				</form>
+				<p class="results" id="filter-status" aria-live="polite"></p>
+				<div class="music-grid" id="music-list">
+					<article class="music-card" id="gnawa" data-family="traditionnelle" data-search="gnawa gnaoua essaouira marrakech guembri sintir qraqeb maalem">
+						<figure><img src="https://upload.wikimedia.org/wikipedia/commons/f/f3/A_performance_of_Gnawa_music_in_Morocco.jpg" alt="Musiciens gnaoua jouant lors d’une représentation au Maroc" loading="lazy"><figcaption>Photo : Houssain tork · CC BY-SA 4.0 · Wikimedia Commons</figcaption></figure>
+						<div class="card-body"><span class="genre-tag">Tradition spirituelle · Maroc urbain</span><h3>Gnawa (Gnaoua)</h3><p>Liée à des héritages africains et aux confréries soufies, la tradition Gnawa associe chant responsorial, rythmes cycliques et cérémonies de lila. Le maâlem joue le guembri, accompagné des qraqeb métalliques.</p><p class="detail-line"><strong>Origines et foyers :</strong> communautés Gnawa de plusieurs villes, notamment Essaouira et Marrakech. <strong>Couleur sonore :</strong> basse pincée, crotales et répétitions propices à la transe.</p><span class="audio-label">Extrait MP3 · Maâlem Amam, guembri solo</span><audio controls preload="none" aria-label="Écouter un extrait de guembri Gnawa, Maâlem Amam"><source src="https://archive.org/download/GuembriMusicFromMorroccoMaalemAmamar52/01MaalemAmam-guembriSolo.mp3#t=0,30" type="audio/mpeg">Votre navigateur ne prend pas en charge la lecture audio HTML.</audio><span class="audio-note">Extrait limité aux 30 premières secondes. Licence CC BY-NC-ND 3.0; usage non commercial, sans modification, avec attribution à Ayan Records et Maâlem Amam.</span><div class="resource-links"><a href="https://archive.org/details/GuembriMusicFromMorroccoMaalemAmamar52" target="_blank" rel="noopener noreferrer">Source audio et licence</a><a href="https://ich.unesco.org/en/RL/gnawa-01170" target="_blank" rel="noopener noreferrer">Notice UNESCO</a><a href="https://commons.wikimedia.org/wiki/File:A_performance_of_Gnawa_music_in_Morocco.jpg" target="_blank" rel="noopener noreferrer">Crédit image</a></div></div>
+					</article>
+					<article class="music-card" id="andalouse" data-family="savante" data-search="arabo andalouse ala gharnati fes tetouan oujda rabab oud violon">
+						<figure><img src="https://upload.wikimedia.org/wikipedia/commons/c/c4/AL_RABAB_instrument_used_in_GHARNATI_Festival%2C_Oujda_Morocco_01_by_Brahim_FARAJI.jpg" alt="Rabab utilisé dans la tradition Gharnati à Oujda" loading="lazy"><figcaption>Photo : Brahim FARAJI · CC BY-SA 4.0 · Wikimedia Commons</figcaption></figure>
+						<div class="card-body"><span class="genre-tag">Répertoire savant · Nord et Est</span><h3>Arabo-andalouse et Gharnati</h3><p>Transmis par des orchestres, ce répertoire vocal et instrumental s’organise en nawbas, longues suites modales. La tradition Gharnati est particulièrement associée à Oujda et à l’Est marocain; l’al-âla est vivante notamment à Fès et Tétouan.</p><p class="detail-line"><strong>Instruments :</strong> rabab, oud, violon, qanun et percussions. <strong>Particularité :</strong> alternance de mouvements rythmiques et de poèmes chantés.</p><div class="resource-links"><a href="https://archive.org/search?query=Moroccan+Andalusian+music&and%5B%5D=mediatype%3A%22audio%22" target="_blank" rel="noopener noreferrer">Écouter dans les archives</a><a href="https://commons.wikimedia.org/wiki/File:AL_RABAB_instrument_used_in_GHARNATI_Festival,_Oujda_Morocco_01_by_Brahim_FARAJI.jpg" target="_blank" rel="noopener noreferrer">Crédit image</a></div></div>
+					</article>
+					<article class="music-card" id="chaabi" data-family="urbaine" data-search="chaabi aita marsa casablanca marrakech plains doukkala abda chanteuse">
+						<figure><img src="https://upload.wikimedia.org/wikipedia/commons/4/42/NajatAatabou1.jpg" alt="La chanteuse marocaine Najat Aatabou, figure de la musique populaire" loading="lazy"><figcaption>Photo : Tarik Mnissar · CC BY-SA 4.0 · Wikimedia Commons</figcaption></figure>
+						<div class="card-body"><span class="genre-tag">Répertoires populaires · Plaines et villes</span><h3>Chaâbi et Aïta</h3><p>Le chaâbi marocain rassemble des formes populaires festives et des répertoires régionaux. L’Aïta, chantée notamment dans les plaines atlantiques, fait entendre des voix puissantes, des textes narratifs et des réponses du chœur.</p><p class="detail-line"><strong>Particularités :</strong> improvisation vocale, bendir et violons, avec des versions modernes intégrant claviers et instruments amplifiés.</p><div class="resource-links"><a href="https://archive.org/search?query=Moroccan+chaabi+aita&and%5B%5D=mediatype%3A%22audio%22" target="_blank" rel="noopener noreferrer">Écouter dans les archives</a><a href="https://commons.wikimedia.org/wiki/File:NajatAatabou1.jpg" target="_blank" rel="noopener noreferrer">Crédit image</a></div></div>
+					</article>
+					<article class="music-card" id="musique-amazighe" data-family="traditionnelle" data-search="amazighe amazigh ahidous aḥidous ahwach ahwach souss atlas rif bendir lotar">
+						<figure><img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Meteor_Airlines_-_Moroccan_Amazigh_rock_music.jpg" alt="Le groupe amazigh Meteor Airlines en concert" loading="lazy"><figcaption>Photo : Syphax54 · CC BY-SA 4.0 · Wikimedia Commons</figcaption></figure>
+						<div class="card-body"><span class="genre-tag">Traditions régionales · Atlas et Souss</span><h3>Musiques amazighes</h3><p>Les répertoires amazighs sont pluriels. L’ahidous du Moyen Atlas et l’ahwach du Souss associent poésie chantée, percussions et mouvements collectifs; d’autres traditions existent dans le Rif et le sud-est. Des artistes actuels les mêlent au rock et à la pop.</p><p class="detail-line"><strong>Instruments :</strong> bendir, lotar et voix en chœur. <strong>Particularité :</strong> échanges entre soliste et groupe, avec des rythmes liés à la danse.</p><div class="resource-links"><a href="https://archive.org/search?query=Moroccan+Amazigh+music&and%5B%5D=mediatype%3A%22audio%22" target="_blank" rel="noopener noreferrer">Écouter dans les archives</a><a href="https://commons.wikimedia.org/wiki/File:Meteor_Airlines_-_Moroccan_Amazigh_rock_music.jpg" target="_blank" rel="noopener noreferrer">Crédit image</a></div></div>
+					</article>
+					<article class="music-card" id="malhun" data-family="urbaine" data-search="malhun melhoun fès meknes marrakech poésie chantée luth oud">
+						<figure><img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Said_al_maftahi.png" alt="Portrait de Saïd El Meftahi, interprète de malhoun" loading="lazy"><figcaption>Photo : لسانكم · CC BY-SA 4.0 · Wikimedia Commons</figcaption></figure>
+						<div class="card-body"><span class="genre-tag">Poésie chantée · Villes historiques</span><h3>Malhoun</h3><p>Le malhoun est un art poétique et musical marocain, porté par une voix soliste et un ensemble. Ses qasidas abordent l’amour, la vie sociale, la spiritualité et les récits populaires.</p><p class="detail-line"><strong>Foyers historiques :</strong> Fès, Meknès et Marrakech. <strong>Particularités :</strong> textes en darija poétique, mélodies ornementées et accompagnement où le luth et les percussions peuvent se répondre.</p><div class="resource-links"><a href="https://ich.unesco.org/en/state/morocco-MA" target="_blank" rel="noopener noreferrer">Patrimoine immatériel au Maroc</a><a href="https://archive.org/search?query=Moroccan+Malhun&and%5B%5D=mediatype%3A%22audio%22" target="_blank" rel="noopener noreferrer">Écouter dans les archives</a><a href="https://commons.wikimedia.org/wiki/File:Said_al_maftahi.png" target="_blank" rel="noopener noreferrer">Crédit image</a></div></div>
+					</article>
+					<article class="music-card" id="hassani" data-family="saharienne" data-search="hassani sahraoui sahara dakhlay hassan bidan tidinit tbal guedra">
+						<figure><img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80" alt="Paysage de dunes dans les régions sahariennes" loading="lazy"><figcaption>Paysage saharien · image illustrative</figcaption></figure>
+						<div class="card-body"><span class="genre-tag">Tradition saharienne · Sud</span><h3>Musique hassanie</h3><p>La musique hassanie accompagne la poésie et les rassemblements dans les territoires sahariens. Elle s’appuie sur le chant, l’improvisation et une transmission orale, avec des formes et des pratiques diverses selon les communautés.</p><p class="detail-line"><strong>Instruments associés :</strong> tidinit et tambour tbal. <strong>Particularité :</strong> la poésie chantée est centrale; les styles reflètent des échanges à travers le Sahara.</p><div class="resource-links"><a href="https://archive.org/search?query=Hassani+Sahrawi+music&and%5B%5D=mediatype%3A%22audio%22" target="_blank" rel="noopener noreferrer">Écouter dans les archives</a></div></div>
+					</article>
+				</div>
+				<p class="no-results" id="no-results" hidden>Aucun style ne correspond à cette recherche. Essayez un autre mot ou effacez les filtres.</p>
+			</div>
+		</section>
+		<section class="closing" aria-labelledby="closing-title">
+			<div class="wrap closing-inner"><div><div class="eyebrow">Écouter, transmettre, créer</div><h2 id="closing-title">Des traditions qui continuent de vivre</h2></div><p>Ces repères invitent à découvrir des pratiques portées par des musiciens et des communautés d’aujourd’hui. Les écoutes en ligne peuvent dépendre des droits définis par chaque archive.</p></div>
+		</section>
+		<section class="featured-track" aria-labelledby="featured-track-title">
+			<div class="wrap featured-track-grid">
+				<div><div class="section-label">À écouter aussi</div><h2 id="featured-track-title">BbY WOW</h2><p>Karol G, Judeline et rusowsky · extrait et écoute via le lecteur Spotify officiel.</p><a class="featured-link" href="https://open.spotify.com/track/3h5T5JypYU7huFiVYhv1dr" target="_blank" rel="noopener noreferrer">Ouvrir le titre sur Spotify</a></div>
+				<iframe title="Lecteur Spotify officiel pour BbY WOW de Karol G, Judeline et rusowsky" src="https://open.spotify.com/embed/track/3h5T5JypYU7huFiVYhv1dr?utm_source=generator" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+			</div>
+		</section>
+	</main>
+	<footer><div class="wrap footer-inner"><div class="footer-brand">MAROC <span>2030</span> · Musiques du Maroc</div><a href="index.html#accueil">Retour à l’accueil</a></div></footer>
+	<script>
+		const root=document.documentElement;
+		const body=document.body;
+		const navigation=document.querySelector('#main-nav');
+		const menuButton=document.querySelector('.menu-btn');
+		const searchInput=document.querySelector('#style-search');
+		const familyFilter=document.querySelector('#family-filter');
+		const cards=[...document.querySelectorAll('.music-card')];
+		const filterStatus=document.querySelector('#filter-status');
+		const noResults=document.querySelector('#no-results');
+		const displayStatus=document.querySelector('#display-status');
+		const contrastButton=document.querySelector('#contrast-toggle');
+		const motionButton=document.querySelector('#motion-toggle');
+		let textScale=1;
+		function filterCards(){
+			const query=searchInput.value.trim().toLocaleLowerCase('fr');
+			const family=familyFilter.value;
+			let visible=0;
+			for(const card of cards){
+				const matchesQuery=card.dataset.search.includes(query);
+				const matchesFamily=family==='all'||card.dataset.family===family;
+				card.hidden=!(matchesQuery&&matchesFamily);
+				if(!card.hidden)visible++;
+			}
+			filterStatus.textContent=visible+' style'+(visible===1?' trouvé':'s trouvés');
+			noResults.hidden=visible!==0;
+		}
+		searchInput.addEventListener('input',filterCards);
+		familyFilter.addEventListener('change',filterCards);
+		document.querySelector('#clear-filters').addEventListener('click',()=>{
+			searchInput.value='';
+			familyFilter.value='all';
+			filterCards();
+			searchInput.focus();
+		});
+		filterCards();
+		document.querySelector('#text-smaller').addEventListener('click',()=>{
+			textScale=Math.max(.85,Math.round((textScale-.1)*100)/100);
+			root.style.setProperty('--scale',textScale);
+			displayStatus.textContent='Taille du texte : '+Math.round(textScale*100)+' %';
+		});
+		document.querySelector('#text-larger').addEventListener('click',()=>{
+			textScale=Math.min(1.3,Math.round((textScale+.1)*100)/100);
+			root.style.setProperty('--scale',textScale);
+			displayStatus.textContent='Taille du texte : '+Math.round(textScale*100)+' %';
+		});
+		contrastButton.addEventListener('click',()=>{
+			const enabled=body.classList.toggle('high-contrast');
+			contrastButton.setAttribute('aria-pressed',String(enabled));
+			displayStatus.textContent=enabled?'Contraste élevé activé':'Contraste élevé désactivé';
+		});
+		motionButton.addEventListener('click',()=>{
+			const enabled=body.classList.toggle('reduce-motion');
+			motionButton.setAttribute('aria-pressed',String(enabled));
+			displayStatus.textContent=enabled?'Animations réduites':'Animations normales';
+		});
+		document.querySelector('#reset-display').addEventListener('click',()=>{
+			textScale=1;
+			root.style.setProperty('--scale',1);
+			body.classList.remove('high-contrast','reduce-motion');
+			contrastButton.setAttribute('aria-pressed','false');
+			motionButton.setAttribute('aria-pressed','false');
+			displayStatus.textContent='Affichage réinitialisé';
+		});
+		menuButton.addEventListener('click',()=>{
+			const isOpen=navigation.classList.toggle('open');
+			menuButton.setAttribute('aria-expanded',String(isOpen));
+			menuButton.setAttribute('aria-label',isOpen?'Fermer le menu':'Ouvrir le menu');
+		});
+		navigation.addEventListener('click',event=>{
+			if(event.target.closest('a')){
+				navigation.classList.remove('open');
+				menuButton.setAttribute('aria-expanded','false');
+				menuButton.setAttribute('aria-label','Ouvrir le menu');
+			}
+		});
+	</script>
+	<script src="assistant-site-data.js"></script>
+	<script src="assistant-site-about-data.js"></script>
+	<script src="assistant-site.js"></script>
+</body>
+</html>
